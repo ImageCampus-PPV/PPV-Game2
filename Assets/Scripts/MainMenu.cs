@@ -6,28 +6,27 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] private SceneRef[] scenes;
+    [SerializeField] private SceneRef firstLevel;
     [SerializeField] private Button[] buttons;
     [SerializeField] private Button exitButton;
+    [SerializeField] private GameObject credits;
 
     private void Start()
     {
-        for (int i = 0; i < scenes.Length; ++i)
-        {
-            if (i == buttons.Length)
-                break;
-
-            int index = i;
-
-            buttons[i]?.onClick.AddListener(() => { LoadScene(scenes[index].Index); });
-        }
-
-        exitButton?.onClick.AddListener(ExitGame);
+        credits.SetActive(false);
+        buttons[0].onClick.AddListener(LoadScene);
+        buttons[1].onClick.AddListener(ShowCredits);
+        buttons[2].onClick.AddListener(ExitGame);
     }
 
-    private void LoadScene(int index)
+    private void LoadScene()
     {
-        SceneManager.LoadScene(index);
+        SceneManager.LoadScene(firstLevel.Index);
+    }
+
+    private void ShowCredits()
+    {
+        credits.SetActive(true);
     }
 
     private void ExitGame()

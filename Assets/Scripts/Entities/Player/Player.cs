@@ -368,7 +368,7 @@ public class Player : Unit
 
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
 
-        FloatingTextInstancer.InstantiateText("Hack planned!", terminal.Cell.GetWorldTopPosition(), Color.green);
+        // FloatingTextInstancer.InstantiateText("Hack planned!", terminal.Cell.GetWorldTopPosition(), Color.green);
         Debug.Log($"[Player] Hackeo planificado: {terminal.Type} en {terminal.Cell.Coordinates} ({hackAPCost} AP, {ticksNeeded} ticks). Confirma con Space para ejecutarlo.");
 
         return true;
@@ -398,7 +398,7 @@ public class Player : Unit
             return;
 
         _plannedActions.Add(action);
-        FloatingTextInstancer.InstantiateText($"Planned!", targetCell.GetWorldTopPosition(), Color.blue);
+        //FloatingTextInstancer.InstantiateText($"Planned!", targetCell.GetWorldTopPosition(), Color.blue);
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
     }
 
@@ -417,7 +417,7 @@ public class Player : Unit
             return;
 
         _plannedActions.Add(action);
-        FloatingTextInstancer.InstantiateText($"Planned!", targetCell.GetWorldTopPosition(), Color.blue);
+        //FloatingTextInstancer.InstantiateText($"Planned!", targetCell.GetWorldTopPosition(), Color.blue);
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
     }
 
