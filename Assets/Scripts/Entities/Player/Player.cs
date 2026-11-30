@@ -41,6 +41,10 @@ public class Player : Unit
     private ClickActionType _lastActionType;
     private float _lastClickTime = float.NegativeInfinity;
 
+    private TurnManager TurnManager => ServiceProvider.Instance.GetService<TurnManager>();
+
+    public bool CanReceiveInput => !TurnManager.IsExecuting && !TurnManager.ShouldExecutePlayerAction && !_isTurnPlaying && !_isTurnReady;
+
     public void SetHp(uint hp)
     {
         _currentHp = hp;
@@ -99,13 +103,15 @@ public class Player : Unit
         EventBus.Subscribe<WaitButtonEvent>((in WaitButtonEvent callback) => AddWaitAction());
         EventBus.Subscribe<UndoButtonEvent>(OnUndoButton);
         EventBus.Subscribe<RestartButtonEvent>((in RestartButtonEvent callback) => RestartPlan());
-        //EventBus.Subscribe<ConfirmActionsButtonEvent>(OnConfirmAction);
         EventBus.Subscribe<EndTurnButtonEvent>(OnEndTurnButton);
         EventBus.Subscribe<OnTurnEndEvent>((in OnTurnEndEvent callback) => EventBus.Raise<APRefillEvent>());
     }
 
     private void SetClickActionType(ClickActionType actionType)
     {
+        if (!CanReceiveInput)
+            return;
+
         if (_currentActionTypeSelected != actionType)
             ResetDoubleClickTracking();
 
@@ -120,7 +126,7 @@ public class Player : Unit
 
     private void Update()
     {
-        if (_isTurnPlaying)
+        if (!CanReceiveInput)
             return;
 
         if (Input.GetMouseButtonUp(0))
@@ -173,6 +179,9 @@ public class Player : Unit
 
     private void AddWaitAction()
     {
+        if (!CanReceiveInput)
+            return;
+
         WaitAction action = new WaitAction();
 
         if (!CanAddAction(action))
@@ -318,11 +327,9 @@ public class Player : Unit
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
     }
 
-    // --- Terminales / Hackeo ---------------------------------------------
-
     public bool TryPlanHack(Terminal terminal)
     {
-        if (terminal == null)
+        if (!CanReceiveInput || terminal == null)
             return false;
 
         if (_plannedHackTerminal != null)
@@ -373,8 +380,6 @@ public class Player : Unit
 
         return true;
     }
-
-    // -----------------------------------------------------------------------
 
     private void TryUseAbility<T>() where T : class, IAbility
     {
@@ -512,6 +517,9 @@ public class Player : Unit
 
     private void RestartPlan()
     {
+        if (!CanReceiveInput)
+            return;
+
         if (_plannedActions.Count == 0)
             return;
 
@@ -521,6 +529,9 @@ public class Player : Unit
 
     private void OnUndoButton(in UndoButtonEvent callback)
     {
+        if (!CanReceiveInput)
+            return;
+
         if (_plannedActions.Count == 0)
             return;
 
@@ -529,16 +540,11 @@ public class Player : Unit
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
     }
 
-    private void OnConfirmAction(in ConfirmActionsButtonEvent callback)
-    {
-        if (_plannedActions.Count == 0)
-            return;
-
-        EventBus.Raise<PlayerExecuteActionEvent>();
-    }
-
     private void OnEndTurnButton(in EndTurnButtonEvent callback)
     {
+        if (!CanReceiveInput)
+            return;
+
         _isTurnReady = true;
         _usedTicksThisTurn = 0;
     }
