@@ -1,10 +1,12 @@
 using ImageCampus.ToolBox.Events;
 using ImageCampus.ToolBox.Services;
+using System;
 using System.Collections;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEditor.Experimental.GraphView.Port;
 
 public class HudManager : MonoBehaviour
 {
@@ -19,11 +21,19 @@ public class HudManager : MonoBehaviour
     [SerializeField] private GameObject _failedBgGO;
     [SerializeField] private GameplayButtons _gameplayButtons;
 
+    [Header("Character expressions")]
+    [SerializeField] private Sprite[] expressionsMaxToLow;
+    [SerializeField] private Image characterPortrait;
+    [SerializeField] private Image lowHealthMarker;
+    [SerializeField] private float lowHealthPercentageMin = 0.5f;
+    [SerializeField] private float lowHealthPercentageMax = 0.25f;
+
     [Header("End level UI")]
     [SerializeField] private float _endLevelDelay = 2f;
     [SerializeField] private GameObject _endTextGO;
     [SerializeField] private TextMeshProUGUI _endText;
     [SerializeField] private bool _isLastLevel = false;
+
 
     EventBus EventBus => ServiceProvider.Instance.GetService<EventBus>();
 
@@ -49,6 +59,10 @@ public class HudManager : MonoBehaviour
         EventBus.Subscribe<LevelCompleteEvent>(OnWin);
         EventBus.Subscribe<LevelFailedEvent>(OnLoss);
         EventBus.Subscribe<ToggleToolsEvent>(OnToggleTools);
+
+        Color color = lowHealthMarker.color;
+        color.a = 0f;
+        lowHealthMarker.color = color;
     }
 
     private void OnPause()
@@ -88,11 +102,6 @@ public class HudManager : MonoBehaviour
         StartCoroutine(GoToNextLevel());
     }
 
-    private void ResetButtonClicked()
-    {
-        EndLevel("Restarting");
-    }
-
     //TODO: Use our scene manager (when available)
     private IEnumerator ResetLevel()
     {
@@ -110,8 +119,38 @@ public class HudManager : MonoBehaviour
 
     private void OnPlayerLifeChange(in PlayerChangeLifeEvent playerChangeLifeEvent)
     {
+        float healthPercentage = Mathf.Clamp01((float)playerChangeLifeEvent.currentLife / playerChangeLifeEvent.maxLife);
+
         _playerLife.text = $"Life: {playerChangeLifeEvent.currentLife}";
-        _playerLifeSilder.value = (float)playerChangeLifeEvent.currentLife / (float)playerChangeLifeEvent.maxLife;
+        _playerLifeSilder.value = healthPercentage;
+
+        UpdateCharacterExpression(healthPercentage);
+        UpdateLowHealthMarker(healthPercentage);
+    }
+
+    private void UpdateLowHealthMarker(float healthPercentage)
+    {
+        if (lowHealthMarker == null)
+            return;
+
+        float opacity;
+
+        float t = Mathf.InverseLerp(lowHealthPercentageMin, lowHealthPercentageMax, healthPercentage);
+        opacity = healthPercentage > lowHealthPercentageMin ? 0f : Mathf.Lerp(lowHealthPercentageMin, 1f, t);
+
+        Color color = lowHealthMarker.color;
+        color.a = opacity;
+        lowHealthMarker.color = color;
+    }
+
+    private void UpdateCharacterExpression(float healthPercentage)
+    {
+        if (expressionsMaxToLow == null || expressionsMaxToLow.Length == 0 || characterPortrait == null)
+            return;
+
+        int expressionIndex = Mathf.RoundToInt(Mathf.Lerp(expressionsMaxToLow.Length - 1, 0, healthPercentage));
+
+        characterPortrait.sprite = expressionsMaxToLow[expressionIndex];
     }
 
     private void OnTurnChange(in TurnChangeEvent turnChangeEvent)
