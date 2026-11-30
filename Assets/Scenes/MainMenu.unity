@@ -320,11 +320,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3096553288974045695, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 269.27
+      value: 258.7
       objectReference: {fileID: 0}
     - target: {fileID: 3096553288974045695, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 30
+      value: 37.7
       objectReference: {fileID: 0}
     - target: {fileID: 3096553288974045695, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_LocalScale.x
@@ -392,27 +392,27 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 8fc95c65af314024ab73a914d5199f7d, type: 3}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.w
-      value: 226.4
+      value: 188.9
       objectReference: {fileID: 0}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.x
-      value: 388.3
+      value: 234.3
       objectReference: {fileID: 0}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.y
-      value: 227.9
+      value: 188.6
       objectReference: {fileID: 0}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.z
-      value: 387.1
+      value: 235.4
       objectReference: {fileID: 0}
     - target: {fileID: 4002536865366937670, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 526.9
+      value: 320.3
       objectReference: {fileID: 0}
     - target: {fileID: 4002536865366937670, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 420.4
+      value: 350.1
       objectReference: {fileID: 0}
     - target: {fileID: 5202686001929931259, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_Name
@@ -427,9 +427,17 @@ PrefabInstance:
       value: Credits
       objectReference: {fileID: 0}
     - target: {fileID: 8521863301976487894, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
+      propertyPath: m_fontSize
+      value: 13.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8521863301976487894, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: f50544cdaff319940a99824473567a30, type: 2}
+    - target: {fileID: 8521863301976487894, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 13.6
+      objectReference: {fileID: 0}
     - target: {fileID: 8521863301976487894, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_sharedMaterial
       value: 
@@ -613,11 +621,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3096553288974045695, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 269.27
+      value: 258.7
       objectReference: {fileID: 0}
     - target: {fileID: 3096553288974045695, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 30
+      value: 37.7
       objectReference: {fileID: 0}
     - target: {fileID: 3096553288974045695, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_LocalScale.x
@@ -685,27 +693,27 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 36f85571d7269ac4b91da032488dcb16, type: 3}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.w
-      value: 226.7
+      value: 190.3
       objectReference: {fileID: 0}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.x
-      value: 388.7
+      value: 235.6
       objectReference: {fileID: 0}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.y
-      value: 227.1
+      value: 189.4
       objectReference: {fileID: 0}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.z
-      value: 389.1
+      value: 235.4
       objectReference: {fileID: 0}
     - target: {fileID: 4002536865366937670, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 526.9
+      value: 320.3
       objectReference: {fileID: 0}
     - target: {fileID: 4002536865366937670, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 420.4
+      value: 350.1
       objectReference: {fileID: 0}
     - target: {fileID: 5202686001929931259, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_Name
@@ -720,9 +728,17 @@ PrefabInstance:
       value: Exit
       objectReference: {fileID: 0}
     - target: {fileID: 8521863301976487894, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
+      propertyPath: m_fontSize
+      value: 13.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8521863301976487894, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: f50544cdaff319940a99824473567a30, type: 2}
+    - target: {fileID: 8521863301976487894, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 13.6
+      objectReference: {fileID: 0}
     - target: {fileID: 8521863301976487894, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_sharedMaterial
       value: 
@@ -813,7 +829,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -889,6 +905,9 @@ MonoBehaviour:
   buttons:
   - {fileID: 1839093426}
   exitButton: {fileID: 1506641477}
+  exitCheckMessage: Are you sure you want to exit the game?
+  _confirmationMenuPrefab: {fileID: 7444709566084562067, guid: 085c670b275f3e34799a30ae6f8ebcc8, type: 3}
+  _canvasGO: {fileID: 1581202178}
 --- !u!1 &1599303623
 GameObject:
   m_ObjectHideFlags: 0
@@ -916,14 +935,14 @@ RectTransform:
   m_GameObject: {fileID: 1599303623}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1581202182}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 248.2, y: -144}
+  m_AnchoredPosition: {x: 195.87, y: -114.2}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &1599303625
@@ -1171,11 +1190,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3096553288974045695, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 269.27
+      value: 258.7
       objectReference: {fileID: 0}
     - target: {fileID: 3096553288974045695, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 30
+      value: 37.7
       objectReference: {fileID: 0}
     - target: {fileID: 3096553288974045695, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1227,31 +1246,39 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.w
-      value: 226.2
+      value: 188.8
       objectReference: {fileID: 0}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.x
-      value: 388.9
+      value: 236.1
       objectReference: {fileID: 0}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.y
-      value: 229.6
+      value: 190.3
       objectReference: {fileID: 0}
     - target: {fileID: 3307129309947323727, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_RaycastPadding.z
-      value: 389.7
+      value: 235.1
       objectReference: {fileID: 0}
     - target: {fileID: 4002536865366937670, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 526.9
+      value: 320.3
       objectReference: {fileID: 0}
     - target: {fileID: 4002536865366937670, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 420.4
+      value: 350.1
       objectReference: {fileID: 0}
     - target: {fileID: 5202686001929931259, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
       propertyPath: m_Name
       value: Button
+      objectReference: {fileID: 0}
+    - target: {fileID: 8521863301976487894, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
+      propertyPath: m_fontSize
+      value: 13.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8521863301976487894, guid: 1655f651338abde4b8336c00c4cf0102, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 13.6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1301,14 +1328,14 @@ RectTransform:
   m_GameObject: {fileID: 1857719048}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1581202182}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 253.7, y: -139.4}
+  m_AnchoredPosition: {x: 195.87, y: -114.2}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &1857719050
@@ -1584,7 +1611,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 203.4, y: -50}
+  m_AnchoredPosition: {x: 174.20001, y: -13.299988}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2139076959
@@ -1600,12 +1627,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
   m_Padding:
-    m_Left: 249
+    m_Left: 59
     m_Right: 0
-    m_Top: 160
+    m_Top: 154
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 24.9
+  m_Spacing: -5.2
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0

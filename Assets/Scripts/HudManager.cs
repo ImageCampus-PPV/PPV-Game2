@@ -1,5 +1,6 @@
 using ImageCampus.ToolBox.Events;
 using ImageCampus.ToolBox.Services;
+using System;
 using System.Collections;
 using TMPro;
 using UnityEditor;
@@ -17,6 +18,8 @@ public class HudManager : MonoBehaviour
     [SerializeField] private GameObject _successBgGO;
     [SerializeField] private GameObject _failedBgGO;
     [SerializeField] private GameplayButtons _gameplayButtons;
+    [SerializeField] private string exitToMenuCheckMessage = "Are you sure you want to exit to the Main Menu?";
+    [SerializeField] private string restartLevelCheckMessage = "Are you sure you want to restart the level?";
 
     [Header("Level options")]
     [SerializeField] private Button _optionsButton;
@@ -79,12 +82,12 @@ public class HudManager : MonoBehaviour
 
     private void OnExitToMenuButtonClick()
     {
-        EventBus.Raise<BackToMenuEvent>();
+        EventBus.Raise<CheckUIDecisionEvent>(exitToMenuCheckMessage, (Action)(() => { EventBus.Raise<BackToMenuEvent>(); }));
     }
 
     private void OnRestartLevelButtonClick()
     {
-        EventBus.Raise<ResetLevelEvent>();
+        EventBus.Raise<CheckUIDecisionEvent>(restartLevelCheckMessage, (Action)(() => { EventBus.Raise<ResetLevelEvent>(); }));
     }
 
     private void OnOptionButtonClick()

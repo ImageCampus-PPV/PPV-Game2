@@ -31,16 +31,21 @@ public class Main : MonoBehaviour
     [SerializeField] private Material _defaultMat;
     [SerializeField] private GameObject _floatingTextGO;
     [SerializeField] private GameObject _hudPrefab;
+    [SerializeField] private GameObject _confirmationMenuPrefab;
 
     [SerializeField] private SceneRef _nextLevel;
     [SerializeField] private SceneRef _menuScene;
 
     private bool _isPaused = false;
     private GameObject _hudGO;
+    private GameObject _confirmationMenuGO;
+    private ConfirmationMenu _confirmationMenu;
 
     private void Awake()
     {
         _hudGO = Instantiate(_hudPrefab);
+        _confirmationMenuGO = Instantiate(_confirmationMenuPrefab);
+        _confirmationMenuGO.transform.SetParent(_hudGO.transform, false);
 
         SetPaused(false);
 
@@ -74,6 +79,10 @@ public class Main : MonoBehaviour
         MapGrid.Init();
         EntityRegistry.Init();
         _hudGO.GetComponent<HudManager>().Init();
+
+        _confirmationMenu = _confirmationMenuGO.GetComponent<ConfirmationMenu>();
+        _confirmationMenu.Init();
+        ServiceProvider.Instance.AddService<ConfirmationMenu>(_confirmationMenu);
 
         EventBus.Subscribe<NextLevelEvent>(OnNextLevel);
         EventBus.Subscribe<ResumeGameEvent>(ResumeGame);
@@ -121,7 +130,7 @@ public class Main : MonoBehaviour
 
     private void Update()
     {
-        if (_isPaused)
+        if (_isPaused || _confirmationMenu.IsOpen)
             return;
 
         TileHoverHighlighter.Tick();

@@ -2773,10 +2773,10 @@ RectTransform:
   - {fileID: 8342943073344597843}
   m_Father: {fileID: 937730835482269582}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1192060939405191641
 GameObject:
@@ -8173,9 +8173,9 @@ RectTransform:
   - {fileID: 1595387331416960777}
   m_Father: {fileID: 3280240383986367466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 284.6, y: 204}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -128.3, y: -28.5}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6999086713434721432
@@ -17271,6 +17271,8 @@ MonoBehaviour:
   _successBgGO: {fileID: 4853616760207112601}
   _failedBgGO: {fileID: 5001597674328156226}
   _gameplayButtons: {fileID: 1619916142597297675}
+  exitToMenuCheckMessage: Are you sure you want to exit to the Main Menu?
+  restartLevelCheckMessage: Are you sure you want to restart the level?
   _optionsButton: {fileID: 4287524196414304985}
   _optionsGO: {fileID: 537688512737547138}
   _restartLevelButton: {fileID: 3447960308552075431}
@@ -17761,11 +17763,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7997930688240209141, guid: bf3fd06c3e5e67449b1fbb6f19d41cdf, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -274
+      value: -142.87
       objectReference: {fileID: 0}
     - target: {fileID: 7997930688240209141, guid: bf3fd06c3e5e67449b1fbb6f19d41cdf, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 165
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7997930688240209141, guid: bf3fd06c3e5e67449b1fbb6f19d41cdf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

@@ -16,8 +16,6 @@ public class Player : Unit
     private ClickActionType _currentActionTypeSelected;
 
     private Terminal _plannedHackTerminal;
-    private int _plannedHackTicks;
-    private int _plannedHackAPCost;
     public Terminal PlannedHackTerminal => _plannedHackTerminal;
     HackSystem HackSystem => ServiceProvider.Instance.GetService<HackSystem>();
 
@@ -39,11 +37,11 @@ public class Player : Unit
 
     private Cell _lastClickedCell;
     private ClickActionType _lastActionType;
-    private float _lastClickTime = float.NegativeInfinity;
 
     private TurnManager TurnManager => ServiceProvider.Instance.GetService<TurnManager>();
+    private ConfirmationMenu ConfirmationMenu => ServiceProvider.Instance.GetService<ConfirmationMenu>();
 
-    public bool CanReceiveInput => !TurnManager.IsExecuting && !TurnManager.ShouldExecutePlayerAction && !_isTurnPlaying && !_isTurnReady;
+    public bool CanReceiveInput => !TurnManager.IsExecuting && !TurnManager.ShouldExecutePlayerAction && !_isTurnPlaying && !_isTurnReady && !ConfirmationMenu.IsOpen;
 
     public void SetHp(uint hp)
     {
@@ -88,7 +86,6 @@ public class Player : Unit
 
     public override void Init()
     {
-        //_visualScaleMultiplier *= 1.25f;
         base.Init();
 
         _currentActionTypeSelected = ClickActionType.Move;
@@ -121,7 +118,6 @@ public class Player : Unit
     private void ResetDoubleClickTracking()
     {
         _lastClickedCell = null;
-        _lastClickTime = float.NegativeInfinity;
     }
 
     private void Update()
@@ -131,12 +127,17 @@ public class Player : Unit
 
         if (Input.GetMouseButtonUp(0))
         {
-            Debug.Log("LEFT INPUT DETECTED");
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            bool overUI = UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f, LayerMask.GetMask("Cells")))
-                if (hit.collider.TryGetComponent<Cell>(out Cell clickedCell))
-                    ReactToClick(clickedCell);
+            if (!overUI)
+            {
+                Debug.Log("LEFT INPUT DETECTED");
+                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+
+                if (Physics.Raycast(ray, out RaycastHit hit, 100f, LayerMask.GetMask("Cells")))
+                    if (hit.collider.TryGetComponent<Cell>(out Cell clickedCell))
+                        ReactToClick(clickedCell);
+            }
         }
 
         if (Input.GetMouseButtonUp(1))
@@ -159,9 +160,6 @@ public class Player : Unit
 
         if (Input.GetKeyDown(KeyCode.W))
             AddWaitAction();
-
-        //if (Input.GetKeyDown(KeyCode.F))
-        //    TryPlanHack();
 
         //R removes all actions
         if (Input.GetKeyUp(KeyCode.R))
@@ -291,7 +289,6 @@ public class Player : Unit
         {
             _lastClickedCell = clickedCell;
             _lastActionType = _currentActionTypeSelected;
-            _lastClickTime = Time.time;
         }
         else
             ResetDoubleClickTracking();
@@ -360,8 +357,6 @@ public class Player : Unit
             return false;
 
         _plannedHackTerminal = terminal;
-        _plannedHackTicks = ticksNeeded;
-        _plannedHackAPCost = hackAPCost;
 
         HackAction hackAction = new HackAction(this, terminal, ticksNeeded, hackAPCost);
 
@@ -485,8 +480,6 @@ public class Player : Unit
     {
         _isTurnReady = false;
         _plannedHackTerminal = null;
-        _plannedHackTicks = 0;
-        _plannedHackAPCost = 0;
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP, APWallet.MaxAP);
     }
 
