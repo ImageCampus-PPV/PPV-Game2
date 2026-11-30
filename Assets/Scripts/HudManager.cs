@@ -1,16 +1,13 @@
 using ImageCampus.ToolBox.Events;
 using ImageCampus.ToolBox.Services;
-using System;
 using System.Collections;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.Experimental.GraphView.Port;
 
 public class HudManager : MonoBehaviour
 {
-    [SerializeField] private Button _pauseButton;
     [SerializeField] private TMP_Text _turnText;
     [SerializeField] private TMP_Text _APText;
     [SerializeField] private Slider _APSilder;
@@ -20,6 +17,12 @@ public class HudManager : MonoBehaviour
     [SerializeField] private GameObject _successBgGO;
     [SerializeField] private GameObject _failedBgGO;
     [SerializeField] private GameplayButtons _gameplayButtons;
+
+    [Header("Level options")]
+    [SerializeField] private Button _optionsButton;
+    [SerializeField] private GameObject _optionsGO;
+    [SerializeField] private Button _restartLevelButton;
+    [SerializeField] private Button _exitToMenuButton;
 
     [Header("Character expressions")]
     [SerializeField] private Sprite[] expressionsMaxToLow;
@@ -34,7 +37,6 @@ public class HudManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _endText;
     [SerializeField] private bool _isLastLevel = false;
 
-
     EventBus EventBus => ServiceProvider.Instance.GetService<EventBus>();
 
     public void Init()
@@ -47,7 +49,6 @@ public class HudManager : MonoBehaviour
 
         _gameplayButtons.Init();
 
-        _pauseButton.onClick.AddListener(OnPause);
         _toolsGO.SetActive(false);
         _endTextGO.SetActive(false);
         _successBgGO.SetActive(false);
@@ -63,11 +64,32 @@ public class HudManager : MonoBehaviour
         Color color = lowHealthMarker.color;
         color.a = 0f;
         lowHealthMarker.color = color;
+
+        if (_optionsButton == null || _restartLevelButton == null || _exitToMenuButton == null)
+        {
+            Debug.LogError("One of the buttons for options wasn't provided.");
+            return;
+        }
+
+        _optionsButton.onClick.AddListener(OnOptionButtonClick);
+        _restartLevelButton.onClick.AddListener(OnRestartLevelButtonClick);
+        _exitToMenuButton.onClick.AddListener(OnExitToMenuButtonClick);
+        _optionsGO.SetActive(false);
     }
 
-    private void OnPause()
+    private void OnExitToMenuButtonClick()
     {
-        EventBus.Raise<PauseEvent>();
+        EventBus.Raise<BackToMenuEvent>();
+    }
+
+    private void OnRestartLevelButtonClick()
+    {
+        EventBus.Raise<ResetLevelEvent>();
+    }
+
+    private void OnOptionButtonClick()
+    {
+        _optionsGO.SetActive(!_optionsGO.activeSelf);
     }
 
     private void OnToggleTools(in ToggleToolsEvent callback)

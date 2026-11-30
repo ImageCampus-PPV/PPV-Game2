@@ -31,18 +31,15 @@ public class Main : MonoBehaviour
     [SerializeField] private Material _defaultMat;
     [SerializeField] private GameObject _floatingTextGO;
     [SerializeField] private GameObject _hudPrefab;
-    [SerializeField] private GameObject _pausedScreenPrefab;
 
     [SerializeField] private SceneRef _nextLevel;
     [SerializeField] private SceneRef _menuScene;
 
     private bool _isPaused = false;
-    private GameObject _pausedScreenGO;
     private GameObject _hudGO;
 
     private void Awake()
     {
-        _pausedScreenGO = Instantiate(_pausedScreenPrefab);
         _hudGO = Instantiate(_hudPrefab);
 
         SetPaused(false);
@@ -97,7 +94,6 @@ public class Main : MonoBehaviour
 
     private void SetPaused(bool isPaused)
     {
-        _pausedScreenGO.SetActive(isPaused);
         _isPaused = isPaused;
         Time.timeScale = isPaused ? 0.0f : 1.0f;
     }
