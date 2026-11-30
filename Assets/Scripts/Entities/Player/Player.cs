@@ -94,8 +94,8 @@ public class Player : Unit
 
         EventBus.Subscribe<MoveButtonEvent>((in MoveButtonEvent callback) => SetClickActionType(ClickActionType.Move));
         EventBus.Subscribe<HackButtonEvent>((in HackButtonEvent callback) => SetClickActionType(ClickActionType.Hack));
-        EventBus.Subscribe<KickButtonEvent>((in KickButtonEvent callback) => SetClickActionType(ClickActionType.Kick));
-        EventBus.Subscribe<PunchButtonEvent>((in PunchButtonEvent callback) => SetClickActionType(ClickActionType.Punch));
+        EventBus.Subscribe<KickButtonEvent>((in KickButtonEvent callback) => SetClickActionType(ClickActionType.Push));
+        EventBus.Subscribe<PunchButtonEvent>((in PunchButtonEvent callback) => SetClickActionType(ClickActionType.Stun));
         EventBus.Subscribe<WaitButtonEvent>((in WaitButtonEvent callback) => AddWaitAction());
         EventBus.Subscribe<UndoButtonEvent>(OnUndoButton);
         EventBus.Subscribe<RestartButtonEvent>((in RestartButtonEvent callback) => RestartPlan());
@@ -259,13 +259,13 @@ public class Player : Unit
                     break;
                 }
 
-            case ClickActionType.Kick:
+            case ClickActionType.Push:
                 {
                     TryUseAbility<PushAbility>(clickedCell);
                     break;
                 }
 
-            case ClickActionType.Punch:
+            case ClickActionType.Stun:
                 {
                     TryUseAbility<StunAbility>(clickedCell);
                     break;
