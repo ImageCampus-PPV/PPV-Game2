@@ -144,15 +144,6 @@ public class Main : MonoBehaviour
             StartCoroutine(_turnManager.ExecuteEnemiesTurn());
     }
 
-    private void OnDestroy()
-    {
-        EventBus.Unsubscribe<NextLevelEvent>(OnNextLevel);
-        EventBus.Unsubscribe<ResumeGameEvent>(ResumeGame);
-        EventBus.Unsubscribe<ResetLevelEvent>(RestartGame);
-        EventBus.Unsubscribe<BackToMenuEvent>(ExitToMenu);
-        EventBus.Unsubscribe<PauseEvent>(PauseGame);
-    }
-
     private void OnApplicationQuit()
     {
         ServiceProvider.Instance.ClearAllServices();
