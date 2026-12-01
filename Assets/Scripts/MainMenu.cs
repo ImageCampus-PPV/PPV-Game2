@@ -9,40 +9,38 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] private SceneRef[] scenes;
+    [SerializeField] private SceneRef levelOne;
     [SerializeField] private Button[] buttons;
-    [SerializeField] private Button exitButton;
     [SerializeField] private string exitCheckMessage = "Are you sure you want to exit the game?";
 
     [SerializeField] GameObject _confirmationMenuPrefab;
+    [SerializeField] GameObject credits;
     [SerializeField] GameObject _canvasGO;
 
     private ConfirmationMenu _confirmationMenu;
 
     private void Start()
     {
+        credits.SetActive(false);
         GameObject confirmationMenuGO = Instantiate(_confirmationMenuPrefab);
         confirmationMenuGO.transform.SetParent(_canvasGO.transform, false);
         _confirmationMenu = confirmationMenuGO.GetComponent<ConfirmationMenu>();
 
         _confirmationMenu.Init();
 
-        for (int i = 0; i < scenes.Length; ++i)
-        {
-            if (i == buttons.Length)
-                break;
-
-            int index = i;
-
-            buttons[i]?.onClick.AddListener(() => { LoadScene(scenes[index].Index); });
-        }
-
-        exitButton?.onClick.AddListener(ConfirmExitGame);
+        buttons[0].onClick.AddListener(LoadLevelOne);
+        buttons[1].onClick.AddListener(ShowCredits);
+        buttons[2].onClick.AddListener(ConfirmExitGame);
     }
 
-    private void LoadScene(int index)
+    private void LoadLevelOne()
     {
-        SceneManager.LoadScene(index);
+        SceneManager.LoadScene(levelOne.Index);
+    }
+
+    private void ShowCredits()
+    {
+        credits.SetActive(true);
     }
 
     private void ConfirmExitGame()
@@ -55,7 +53,7 @@ public class MainMenu : MonoBehaviour
 #if UNITY_EDITOR
         EditorApplication.isPlaying = false;
 #else
-                    Application.Quit(); 
+        Application.Quit(); 
 #endif
     }
 }
