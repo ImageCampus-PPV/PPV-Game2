@@ -66,7 +66,7 @@ public class GameplayButtons : MonoBehaviour
         //_waitButton.onClick.AddListener(() => EventBus.Raise<WaitButtonEvent>());
         _restartButton.onClick.AddListener(() => EventBus.Raise<RestartButtonEvent>());
         _undoButton.onClick.AddListener(() => EventBus.Raise<UndoButtonEvent>());
-        _endTurnButton.onClick.AddListener(() => EventBus.Raise<EndTurnButtonEvent>());
+        _endTurnButton.onClick.AddListener(EndTurnEvent);
         //_confirmActionsButton.onClick.AddListener(() => EventBus.Raise<ConfirmActionsButtonEvent>());
 
         _moveButton.onClick.AddListener(() => SetCurrentActionText(ClickActionType.Move));
@@ -83,6 +83,11 @@ public class GameplayButtons : MonoBehaviour
 
         _cancelEndTurn.onClick.AddListener(HideEndTurnConfirmation);
         _endTurnButton.onClick.AddListener(HideEndTurnConfirmation);
+
+        void EndTurnEvent()
+        {
+            EventBus.Raise<EndTurnButtonEvent>();
+        }
     }
 
     private void ShowEndTurnConfirmation()

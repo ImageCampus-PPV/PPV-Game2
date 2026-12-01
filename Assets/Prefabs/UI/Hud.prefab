@@ -18109,6 +18109,10 @@ PrefabInstance:
       propertyPath: _confirmActionsButton
       value: 
       objectReference: {fileID: 4225077376092720438}
+    - target: {fileID: 6701264921481143611, guid: 08a95eed8bf1c2e48b0b1e7749905440, type: 3}
+      propertyPath: _confirmationAnimDuration
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 7235010885245041768, guid: 08a95eed8bf1c2e48b0b1e7749905440, type: 3}
       propertyPath: m_Name
       value: UIButtonsScript
