@@ -1,6 +1,3 @@
-using ImageCampus.ToolBox.Events;
-using ImageCampus.ToolBox.Services;
-using System;
 using Systems.SceneLoader;
 using UnityEditor;
 using UnityEngine;
