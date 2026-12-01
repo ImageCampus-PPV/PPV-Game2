@@ -346,8 +346,6 @@ public class Player : Unit
                     if (_plannedActions[j] is HackAction)
                     {
                         _plannedHackTerminal = null;
-                        _plannedHackTicks = 0;
-                        _plannedHackAPCost = 0;
                         break;
                     }
                 }

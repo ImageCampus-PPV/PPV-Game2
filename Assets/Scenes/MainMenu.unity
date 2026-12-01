@@ -1379,7 +1379,6 @@ MonoBehaviour:
   - {fileID: 1839093426}
   - {fileID: 1390806118}
   - {fileID: 1506641477}
-  exitButton: {fileID: 1506641477}
   credits: {fileID: 1464344765}
   exitCheckMessage: Are you sure you want to exit the game?
   _confirmationMenuPrefab: {fileID: 7444709566084562067, guid: 085c670b275f3e34799a30ae6f8ebcc8, type: 3}
