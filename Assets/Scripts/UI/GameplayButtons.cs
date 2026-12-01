@@ -8,8 +8,8 @@ public enum ClickActionType
 {
     Move,
     Hack,
-    Kick,
-    Punch
+    Push,
+    Stun
 }
 
 public class GameplayButtons : MonoBehaviour
@@ -61,10 +61,10 @@ public class GameplayButtons : MonoBehaviour
 
         //Abilities
         _kickButton.onClick.AddListener(() => EventBus.Raise<KickButtonEvent>());
-        _kickButton.onClick.AddListener(() => SetCurrentActionText(ClickActionType.Kick));
+        _kickButton.onClick.AddListener(() => SetCurrentActionText(ClickActionType.Push));
 
         _punchButton.onClick.AddListener(() => EventBus.Raise<PunchButtonEvent>());
-        _punchButton.onClick.AddListener(() => SetCurrentActionText(ClickActionType.Punch));
+        _punchButton.onClick.AddListener(() => SetCurrentActionText(ClickActionType.Stun));
     }
 
     private void SetCurrentActionText(ClickActionType actionType)
@@ -74,18 +74,22 @@ public class GameplayButtons : MonoBehaviour
         {
             case ClickActionType.Move:
                 _actionTypeText.text += "Move";
+                _moveButton.Select();
                 break;
 
             case ClickActionType.Hack:
                 _actionTypeText.text += "Hack";
+                _hackButton.Select();
                 break;
 
-            case ClickActionType.Kick:
-                _actionTypeText.text += "Kick";
+            case ClickActionType.Push:
+                _actionTypeText.text += "Push";
+                _kickButton.Select();
                 break;
 
-            case ClickActionType.Punch:
-                _actionTypeText.text += "Punch";
+            case ClickActionType.Stun:
+                _actionTypeText.text += "Stun";
+                _punchButton.Select();
                 break;
 
             default:
@@ -106,8 +110,10 @@ public class GameplayButtons : MonoBehaviour
 
     private void UpdateAbilityText(IAbility ability, TMP_Text text)
     {
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+
         if (ability.RemainingCooldown > 0)
-            text.text = $"{ability.Name} | Cooldown ({ability.RemainingCooldown})";
+            text.text = $"{ability.Name} | {ability.RemainingCooldown}";
         else
             text.text = $"{ability.Name}";
     }

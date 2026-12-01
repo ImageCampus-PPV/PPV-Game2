@@ -16,8 +16,6 @@ public class Player : Unit
     private ClickActionType _currentActionTypeSelected;
 
     private Terminal _plannedHackTerminal;
-    private int _plannedHackTicks;
-    private int _plannedHackAPCost;
     public Terminal PlannedHackTerminal => _plannedHackTerminal;
     HackSystem HackSystem => ServiceProvider.Instance.GetService<HackSystem>();
 
@@ -39,7 +37,11 @@ public class Player : Unit
 
     private Cell _lastClickedCell;
     private ClickActionType _lastActionType;
-    private float _lastClickTime = float.NegativeInfinity;
+
+    private TurnManager TurnManager => ServiceProvider.Instance.GetService<TurnManager>();
+    private ConfirmationMenu ConfirmationMenu => ServiceProvider.Instance.GetService<ConfirmationMenu>();
+
+    public bool CanReceiveInput => !TurnManager.IsExecuting && !TurnManager.ShouldExecutePlayerAction && !_isTurnPlaying && !_isTurnReady && !ConfirmationMenu.IsOpen;
 
     public void SetHp(uint hp)
     {
@@ -84,7 +86,6 @@ public class Player : Unit
 
     public override void Init()
     {
-        //_visualScaleMultiplier *= 1.25f;
         base.Init();
 
         _currentActionTypeSelected = ClickActionType.Move;
@@ -94,18 +95,20 @@ public class Player : Unit
 
         EventBus.Subscribe<MoveButtonEvent>((in MoveButtonEvent callback) => SetClickActionType(ClickActionType.Move));
         EventBus.Subscribe<HackButtonEvent>((in HackButtonEvent callback) => SetClickActionType(ClickActionType.Hack));
-        EventBus.Subscribe<KickButtonEvent>((in KickButtonEvent callback) => SetClickActionType(ClickActionType.Kick));
-        EventBus.Subscribe<PunchButtonEvent>((in PunchButtonEvent callback) => SetClickActionType(ClickActionType.Punch));
+        EventBus.Subscribe<KickButtonEvent>((in KickButtonEvent callback) => SetClickActionType(ClickActionType.Push));
+        EventBus.Subscribe<PunchButtonEvent>((in PunchButtonEvent callback) => SetClickActionType(ClickActionType.Stun));
         EventBus.Subscribe<WaitButtonEvent>((in WaitButtonEvent callback) => AddWaitAction());
         EventBus.Subscribe<UndoButtonEvent>(OnUndoButton);
         EventBus.Subscribe<RestartButtonEvent>((in RestartButtonEvent callback) => RestartPlan());
-        //EventBus.Subscribe<ConfirmActionsButtonEvent>(OnConfirmAction);
         EventBus.Subscribe<EndTurnButtonEvent>(OnEndTurnButton);
         EventBus.Subscribe<OnTurnEndEvent>((in OnTurnEndEvent callback) => EventBus.Raise<APRefillEvent>());
     }
 
     private void SetClickActionType(ClickActionType actionType)
     {
+        if (!CanReceiveInput)
+            return;
+
         if (_currentActionTypeSelected != actionType)
             ResetDoubleClickTracking();
 
@@ -115,22 +118,26 @@ public class Player : Unit
     private void ResetDoubleClickTracking()
     {
         _lastClickedCell = null;
-        _lastClickTime = float.NegativeInfinity;
     }
 
     private void Update()
     {
-        if (_isTurnPlaying)
+        if (!CanReceiveInput)
             return;
 
         if (Input.GetMouseButtonUp(0))
         {
-            Debug.Log("LEFT INPUT DETECTED");
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            bool overUI = UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f, LayerMask.GetMask("Cells")))
-                if (hit.collider.TryGetComponent<Cell>(out Cell clickedCell))
-                    ReactToClick(clickedCell);
+            if (!overUI)
+            {
+                Debug.Log("LEFT INPUT DETECTED");
+                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+
+                if (Physics.Raycast(ray, out RaycastHit hit, 100f, LayerMask.GetMask("Cells")))
+                    if (hit.collider.TryGetComponent<Cell>(out Cell clickedCell))
+                        ReactToClick(clickedCell);
+            }
         }
 
         if (Input.GetMouseButtonUp(1))
@@ -154,9 +161,6 @@ public class Player : Unit
         if (Input.GetKeyDown(KeyCode.W))
             AddWaitAction();
 
-        //if (Input.GetKeyDown(KeyCode.F))
-        //    TryPlanHack();
-
         //R removes all actions
         if (Input.GetKeyUp(KeyCode.R))
         {
@@ -173,6 +177,9 @@ public class Player : Unit
 
     private void AddWaitAction()
     {
+        if (!CanReceiveInput)
+            return;
+
         WaitAction action = new WaitAction();
 
         if (!CanAddAction(action))
@@ -259,13 +266,13 @@ public class Player : Unit
                     break;
                 }
 
-            case ClickActionType.Kick:
+            case ClickActionType.Push:
                 {
                     TryUseAbility<PushAbility>(clickedCell);
                     break;
                 }
 
-            case ClickActionType.Punch:
+            case ClickActionType.Stun:
                 {
                     TryUseAbility<StunAbility>(clickedCell);
                     break;
@@ -282,7 +289,6 @@ public class Player : Unit
         {
             _lastClickedCell = clickedCell;
             _lastActionType = _currentActionTypeSelected;
-            _lastClickTime = Time.time;
         }
         else
             ResetDoubleClickTracking();
@@ -355,11 +361,9 @@ public class Player : Unit
         return false;
     }
 
-    // --- Terminales / Hackeo ---------------------------------------------
-
     public bool TryPlanHack(Terminal terminal)
     {
-        if (terminal == null)
+        if (!CanReceiveInput || terminal == null)
             return false;
 
         if (_plannedHackTerminal != null)
@@ -390,8 +394,6 @@ public class Player : Unit
             return false;
 
         _plannedHackTerminal = terminal;
-        _plannedHackTicks = ticksNeeded;
-        _plannedHackAPCost = hackAPCost;
 
         HackAction hackAction = new HackAction(this, terminal, ticksNeeded, hackAPCost);
 
@@ -410,8 +412,6 @@ public class Player : Unit
 
         return true;
     }
-
-    // -----------------------------------------------------------------------
 
     private void TryUseAbility<T>() where T : class, IAbility
     {
@@ -517,8 +517,6 @@ public class Player : Unit
     {
         _isTurnReady = false;
         _plannedHackTerminal = null;
-        _plannedHackTicks = 0;
-        _plannedHackAPCost = 0;
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP, APWallet.MaxAP);
     }
 
@@ -549,6 +547,9 @@ public class Player : Unit
 
     private void RestartPlan()
     {
+        if (!CanReceiveInput)
+            return;
+
         if (_plannedActions.Count == 0)
             return;
 
@@ -558,6 +559,9 @@ public class Player : Unit
 
     private void OnUndoButton(in UndoButtonEvent callback)
     {
+        if (!CanReceiveInput)
+            return;
+
         if (_plannedActions.Count == 0)
             return;
 
@@ -566,16 +570,11 @@ public class Player : Unit
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
     }
 
-    private void OnConfirmAction(in ConfirmActionsButtonEvent callback)
-    {
-        if (_plannedActions.Count == 0)
-            return;
-
-        EventBus.Raise<PlayerExecuteActionEvent>();
-    }
-
     private void OnEndTurnButton(in EndTurnButtonEvent callback)
     {
+        if (!CanReceiveInput)
+            return;
+
         _isTurnReady = true;
         _usedTicksThisTurn = 0;
     }
