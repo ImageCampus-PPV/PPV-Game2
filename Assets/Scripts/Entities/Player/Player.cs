@@ -243,13 +243,13 @@ public class Player : Unit
         }
 
         int plannedBefore = _plannedActions.Count;
-
+        bool planChanged = false;
 
         switch (_currentActionTypeSelected)
         {
             case ClickActionType.Move:
                 {
-                    TryMove(clickedCell);
+                    planChanged = TryMove(clickedCell);
                     break;
                 }
 
@@ -278,7 +278,7 @@ public class Player : Unit
                 }
         }
 
-        if (_plannedActions.Count > plannedBefore)
+        if (planChanged || _plannedActions.Count > plannedBefore)
         {
             _lastClickedCell = clickedCell;
             _lastActionType = _currentActionTypeSelected;
@@ -289,19 +289,23 @@ public class Player : Unit
 
     }
 
-    private void TryMove(Cell clickedCell)
+    private bool TryMove(Cell clickedCell)
     {
         if (!IsCellAvailable(clickedCell))
         {
             FloatingTextInstancer.InstantiateText("Cell is not available", clickedCell.GetWorldTopPosition(), Color.red);
-            return;
+            return false;
         }
 
         Cell origin = GetLastPlannedCell();
+
+        if (clickedCell != origin && TryTruncatePathAt(clickedCell))
+            return true;
+
         List<Cell> path = GetPathCells(origin, clickedCell);
 
         if (path == null || path.Count <= 1)
-            return;
+            return false;
 
         List<TurnAction> newActions = new();
 
@@ -312,10 +316,43 @@ public class Player : Unit
         }
 
         if (!CanAddActions(newActions))
-            return;
+            return false;
 
         _plannedActions.AddRange(newActions);
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
+        return true;
+    }
+
+    private bool TryTruncatePathAt(Cell cell)
+    {
+        for (int i = 0; i < _plannedActions.Count; i++)
+        {
+            if (_plannedActions[i] is MoveAction move && move.TargetCell == cell)
+            {
+                int removeFrom = i + 1;
+                int removeCount = _plannedActions.Count - removeFrom;
+
+                if (removeCount <= 0)
+                    return false;
+
+                for (int j = removeFrom; j < _plannedActions.Count; j++)
+                {
+                    if (_plannedActions[j] is HackAction)
+                    {
+                        _plannedHackTerminal = null;
+                        _plannedHackTicks = 0;
+                        _plannedHackAPCost = 0;
+                        break;
+                    }
+                }
+
+                _plannedActions.RemoveRange(removeFrom, removeCount);
+                EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // --- Terminales / Hackeo ---------------------------------------------
