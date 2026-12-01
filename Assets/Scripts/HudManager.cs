@@ -18,6 +18,7 @@ public class HudManager : MonoBehaviour
     [SerializeField] private GameObject _toolsGO;
     [SerializeField] private GameObject _successBgGO;
     [SerializeField] private GameObject _failedBgGO;
+    [SerializeField] private EndLevelManager _endLevelManager;
     [SerializeField] private GameplayButtons _gameplayButtons;
     [SerializeField] private string exitToMenuCheckMessage = "Are you sure you want to exit to the Main Menu?";
     [SerializeField] private string restartLevelCheckMessage = "Are you sure you want to restart the level?";
@@ -40,6 +41,19 @@ public class HudManager : MonoBehaviour
     [SerializeField] private GameObject _endTextGO;
     [SerializeField] private TextMeshProUGUI _endText;
     [SerializeField] private bool _isLastLevel = false;
+
+    [SerializeField, Range(0.1f, 3f)] private float _apWidthFactor = 1f;
+
+    private float _lastWidthFactor = -1f;
+    private int _lastMaxAP = -1;
+    private Image _apFillImage;
+    private RectTransform _apFillArea;
+    private RectTransform _apSliderRect;
+    private Canvas _apCanvas;
+
+    private bool _apInitialized;
+    private float _apBaseOffsetMinY;
+    private float _apBaseOffsetMaxY;
 
     EventBus EventBus => ServiceProvider.Instance.GetService<EventBus>();
 
@@ -119,28 +133,14 @@ public class HudManager : MonoBehaviour
     {
         _endText.text = endMessage;
         _endTextGO.SetActive(true);
-        StartCoroutine(ResetLevel());
+        _endLevelManager.SetAction(() => EventBus.Raise<ResetLevelEvent>(), "Retry");
     }
+
     private void NextLevel()
     {
         _endText.text = "SUCCESS";
         _endTextGO.SetActive(true);
-        StartCoroutine(GoToNextLevel());
-    }
-
-    //TODO: Use our scene manager (when available)
-    private IEnumerator ResetLevel()
-    {
-        yield return new WaitForSeconds(_endLevelDelay);
-        EventBus.Raise<ResetLevelEvent>();
-        yield break;
-    }
-
-    private IEnumerator GoToNextLevel()
-    {
-        yield return new WaitForSeconds(_endLevelDelay);
-        EventBus.Raise<NextLevelEvent>();
-        yield break;
+        _endLevelManager.SetAction(() => EventBus.Raise<NextLevelEvent>(), "Next Level");
     }
 
     private void OnPlayerLifeChange(in PlayerChangeLifeEvent playerChangeLifeEvent)
