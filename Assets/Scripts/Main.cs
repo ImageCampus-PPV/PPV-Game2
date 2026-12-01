@@ -2,7 +2,6 @@ using Assets.Scripts.Combat;
 using Assets.Scripts.Entities;
 using ImageCampus.ToolBox.Events;
 using ImageCampus.ToolBox.Services;
-using System;
 using Systems.SceneLoader;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -59,6 +58,7 @@ public class Main : MonoBehaviour
             return;
         }
 
+        ServiceProvider.Instance.AddService<CoroutineRunner>(gameObject.AddComponent<CoroutineRunner>());
         ServiceProvider.Instance.AddService<AbilitiesDurationConfiguration>(_abilitiesDurationConfiguration);
         ServiceProvider.Instance.AddService<EventBus>(new EventBus());
         ServiceProvider.Instance.AddService<MapGrid>(new MapGrid(gameObject.AddComponent<Grid>(), _playerPrefab, _heavyEnemy, _agileEnemy, _normalEnemy, _cellMap, _terminalConfiguration, _defaultMat));
@@ -178,7 +178,7 @@ public struct BackToMenuEvent : IEvent
     }
 
     public void Reset()
-    {   
+    {
     }
 }
 

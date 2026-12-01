@@ -1,4 +1,6 @@
 using ImageCampus.ToolBox.Services;
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class PushSystem : IService
@@ -6,7 +8,9 @@ public class PushSystem : IService
     public bool IsPersistance => false;
     private MapGrid MapGrid => ServiceProvider.Instance.GetService<MapGrid>();
     private TurnManager TurnManager => ServiceProvider.Instance.GetService<TurnManager>();
+    private CoroutineRunner CoroutineRunner => ServiceProvider.Instance.GetService<CoroutineRunner>();
 
+    private const float PushDuration = 1f;
 
     public void Execute(Player player, Enemy enemy)
     {
@@ -21,6 +25,7 @@ public class PushSystem : IService
     {
         enemy.ClearPlan();
         Cell current = enemy.CurrentCell;
+        Action onFinish = null;
 
         for (int i = 0; i < distance; i++)
         {
@@ -28,30 +33,58 @@ public class PushSystem : IService
 
             if (!IsInsideMap(next))
             {
-                TurnManager.ApplyStun(enemy);
                 Debug.Log($"Target cell is not inside map. Dir: {direction} Next: {next}");
-                return;
+                onFinish = () => TurnManager.ApplyStun(enemy);
+                break;
             }
 
             Cell nextCell = MapGrid.GetCell(next);
 
             if (!nextCell.IsWalkable)
             {
-                TurnManager.ApplyStun(enemy);
-                return;
+                onFinish = () => TurnManager.ApplyStun(enemy);
+                break;
             }
 
             if (nextCell.stander is Enemy otherEnemy)
             {
-                Debug.Log($"Resolving collision with {otherEnemy}");
-                ResolveCollision(enemy, otherEnemy, direction, distance - i, player);
-                return;
+                int remaining = distance - i;
+                onFinish = () =>
+                {
+                    Debug.Log($"Resolving collision with {otherEnemy}");
+                    ResolveCollision(enemy, otherEnemy, direction, remaining, player);
+                };
+                break;
             }
 
             current = nextCell;
-            enemy.MoveInstant(current);
         }
 
+        CoroutineRunner.Run(PushRoutine(enemy, current, onFinish));
+    }
+
+    private IEnumerator PushRoutine(Enemy enemy, Cell target, Action onFinish)
+    {
+        if (target != enemy.CurrentCell)
+        {
+            Vector3 start = enemy.transform.position;
+            Vector3 end = enemy.GetStandPositionForCell(target);
+
+            float t = 0f;
+            while (t < 1f)
+            {
+                if (enemy == null) 
+                    yield break;
+
+                t += Time.deltaTime / PushDuration;
+                enemy.transform.position = Vector3.Lerp(start, end, Mathf.SmoothStep(0f, 1f, t));
+                yield return null;
+            }
+
+            enemy.MoveInstant(target);
+        }
+
+        onFinish?.Invoke();
     }
 
     private void ResolveCollision(Enemy enemyA, Enemy enemyB, Vector2Int direction, int remainingDistance, Player player)

@@ -357,6 +357,11 @@ public abstract class Unit : BaseEntity
         return null;
     }
 
+    public Vector3 GetStandPositionForCell(Cell cell)
+    {
+        return GetStandPosition(cell.GetWorldTopPosition());
+    }
+
     protected Vector3 GetStandPosition(Vector3 basePosition)
     {
         if (CellPivot == null)
