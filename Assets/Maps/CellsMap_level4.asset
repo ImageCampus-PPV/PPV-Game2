@@ -41,13 +41,13 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 0, y: 4}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 6230152452665188921, guid: 7055c2be70e96014ead48e36b7574970, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: Broken
     _coordinates: {x: 0, y: 5}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 2805744148560429341, guid: e81cce0341aac05409d6420b19154f53, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: DefaultCell
@@ -59,7 +59,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 0, y: 7}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 6230152452665188921, guid: c824b62d5d915634eab32888b35117b6, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: DefaultCell
@@ -119,7 +119,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 1, y: 7}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 7286474709617410179, guid: 84864bee0dd254b41bd1eb89b2a38c36, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: DefaultCell
@@ -149,7 +149,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 2, y: 2}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 8287265627710503836, guid: 09ced3426e65f6e4591ef9560a3e613f, type: 3}
+    _assetToSpawn: {fileID: 1159119940590888160, guid: 2697087932a89674cb2f4215a9ffa8ba, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: DefaultCell
@@ -179,7 +179,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 2, y: 7}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 2805744148560429341, guid: 51bc725c43f3676488fbe805c9e12a40, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: DefaultCell
@@ -209,16 +209,16 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 3, y: 2}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 6230152452665188921, guid: 7055c2be70e96014ead48e36b7574970, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: Broken
     _coordinates: {x: 3, y: 3}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 2805744148560429341, guid: e81cce0341aac05409d6420b19154f53, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
-  - _initialState: DefaultCell
+  - _initialState: Broken
     _coordinates: {x: 3, y: 4}
     _spawnUnit: None
     _assetToSpawn: {fileID: 4608132664604347486, guid: 339b7784a299fc44d80a045d5690a5c7, type: 3}
@@ -353,7 +353,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 5, y: 6}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 6230152452665188921, guid: c824b62d5d915634eab32888b35117b6, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: DefaultCell
@@ -389,7 +389,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 6, y: 2}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 6230152452665188921, guid: c824b62d5d915634eab32888b35117b6, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: Broken
@@ -413,7 +413,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 6, y: 6}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 7286474709617410179, guid: 84864bee0dd254b41bd1eb89b2a38c36, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: Broken
@@ -449,7 +449,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 7, y: 2}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 7286474709617410179, guid: 84864bee0dd254b41bd1eb89b2a38c36, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: Broken
@@ -473,7 +473,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 7, y: 6}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 7286474709617410179, guid: 84864bee0dd254b41bd1eb89b2a38c36, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: DefaultCell
@@ -509,7 +509,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 8, y: 2}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 0}
+    _assetToSpawn: {fileID: 2805744148560429341, guid: 51bc725c43f3676488fbe805c9e12a40, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: DefaultCell
@@ -533,7 +533,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 8, y: 6}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3888430729215622355, guid: 36fdade3b48c3904b9c939a09c9d2cbe, type: 3}
+    _assetToSpawn: {fileID: 6230152452665188921, guid: c824b62d5d915634eab32888b35117b6, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: Broken

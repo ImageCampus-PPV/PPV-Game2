@@ -563,7 +563,7 @@ MonoBehaviour:
   - _initialState: Broken
     _coordinates: {x: 9, y: 1}
     _spawnUnit: None
-    _assetToSpawn: {fileID: 3725597101923827863, guid: cb8245ccd38781643bd94c8d8067caec, type: 3}
+    _assetToSpawn: {fileID: 3725597101923827863, guid: cdb89097a40a6e3419a500f669075875, type: 3}
     _terminalType: None
     _cellVisualSet: {fileID: 11400000, guid: df3e4146e42bb1f43b910974cfc05c5b, type: 2}
   - _initialState: DefaultCell
