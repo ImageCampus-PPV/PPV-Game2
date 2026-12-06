@@ -1440,7 +1440,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: LOREM IPSUM
+  m_text: Lost Signal
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e9f35cde3d00ce04698d8597acecc8eb, type: 2}
   m_sharedMaterial: {fileID: -2886216106528688960, guid: e9f35cde3d00ce04698d8597acecc8eb, type: 2}
@@ -2045,7 +2045,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: LOREM IPSUM
+  m_text: Lost signal
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e9f35cde3d00ce04698d8597acecc8eb, type: 2}
   m_sharedMaterial: {fileID: -2886216106528688960, guid: e9f35cde3d00ce04698d8597acecc8eb, type: 2}
