@@ -16,8 +16,6 @@ public class Player : Unit
     private ClickActionType _currentActionTypeSelected;
 
     private Terminal _plannedHackTerminal;
-    private int _plannedHackTicks;
-    private int _plannedHackAPCost;
     public Terminal PlannedHackTerminal => _plannedHackTerminal;
     HackSystem HackSystem => ServiceProvider.Instance.GetService<HackSystem>();
 
@@ -39,11 +37,11 @@ public class Player : Unit
 
     private Cell _lastClickedCell;
     private ClickActionType _lastActionType;
-    private float _lastClickTime = float.NegativeInfinity;
 
     private TurnManager TurnManager => ServiceProvider.Instance.GetService<TurnManager>();
+    private ConfirmationMenu ConfirmationMenu => ServiceProvider.Instance.GetService<ConfirmationMenu>();
 
-    public bool CanReceiveInput => !TurnManager.IsExecuting && !TurnManager.ShouldExecutePlayerAction && !_isTurnPlaying && !_isTurnReady;
+    public bool CanReceiveInput => !TurnManager.IsExecuting && !TurnManager.ShouldExecutePlayerAction && !_isTurnPlaying && !_isTurnReady && !ConfirmationMenu.IsOpen;
 
     public void SetHp(uint hp)
     {
@@ -88,7 +86,6 @@ public class Player : Unit
 
     public override void Init()
     {
-        //_visualScaleMultiplier *= 1.25f;
         base.Init();
 
         _currentActionTypeSelected = ClickActionType.Move;
@@ -121,7 +118,6 @@ public class Player : Unit
     private void ResetDoubleClickTracking()
     {
         _lastClickedCell = null;
-        _lastClickTime = float.NegativeInfinity;
     }
 
     private void Update()
@@ -131,12 +127,17 @@ public class Player : Unit
 
         if (Input.GetMouseButtonUp(0))
         {
-            Debug.Log("LEFT INPUT DETECTED");
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            bool overUI = UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f, LayerMask.GetMask("Cells")))
-                if (hit.collider.TryGetComponent<Cell>(out Cell clickedCell))
-                    ReactToClick(clickedCell);
+            if (!overUI)
+            {
+                Debug.Log("LEFT INPUT DETECTED");
+                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+
+                if (Physics.Raycast(ray, out RaycastHit hit, 100f, LayerMask.GetMask("Cells")))
+                    if (hit.collider.TryGetComponent<Cell>(out Cell clickedCell))
+                        ReactToClick(clickedCell);
+            }
         }
 
         if (Input.GetMouseButtonUp(1))
@@ -159,9 +160,6 @@ public class Player : Unit
 
         if (Input.GetKeyDown(KeyCode.W))
             AddWaitAction();
-
-        //if (Input.GetKeyDown(KeyCode.F))
-        //    TryPlanHack();
 
         //R removes all actions
         if (Input.GetKeyUp(KeyCode.R))
@@ -252,13 +250,13 @@ public class Player : Unit
         }
 
         int plannedBefore = _plannedActions.Count;
-
+        bool planChanged = false;
 
         switch (_currentActionTypeSelected)
         {
             case ClickActionType.Move:
                 {
-                    TryMove(clickedCell);
+                    planChanged = TryMove(clickedCell);
                     break;
                 }
 
@@ -287,30 +285,33 @@ public class Player : Unit
                 }
         }
 
-        if (_plannedActions.Count > plannedBefore)
+        if (planChanged || _plannedActions.Count > plannedBefore)
         {
             _lastClickedCell = clickedCell;
             _lastActionType = _currentActionTypeSelected;
-            _lastClickTime = Time.time;
         }
         else
             ResetDoubleClickTracking();
 
     }
 
-    private void TryMove(Cell clickedCell)
+    private bool TryMove(Cell clickedCell)
     {
         if (!IsCellAvailable(clickedCell))
         {
             FloatingTextInstancer.InstantiateText("Cell is not available", clickedCell.GetWorldTopPosition(), Color.red);
-            return;
+            return false;
         }
 
         Cell origin = GetLastPlannedCell();
+
+        if (clickedCell != origin && TryTruncatePathAt(clickedCell))
+            return true;
+
         List<Cell> path = GetPathCells(origin, clickedCell);
 
         if (path == null || path.Count <= 1)
-            return;
+            return false;
 
         List<TurnAction> newActions = new();
 
@@ -321,10 +322,41 @@ public class Player : Unit
         }
 
         if (!CanAddActions(newActions))
-            return;
+            return false;
 
         _plannedActions.AddRange(newActions);
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
+        return true;
+    }
+
+    private bool TryTruncatePathAt(Cell cell)
+    {
+        for (int i = 0; i < _plannedActions.Count; i++)
+        {
+            if (_plannedActions[i] is MoveAction move && move.TargetCell == cell)
+            {
+                int removeFrom = i + 1;
+                int removeCount = _plannedActions.Count - removeFrom;
+
+                if (removeCount <= 0)
+                    return false;
+
+                for (int j = removeFrom; j < _plannedActions.Count; j++)
+                {
+                    if (_plannedActions[j] is HackAction)
+                    {
+                        _plannedHackTerminal = null;
+                        break;
+                    }
+                }
+
+                _plannedActions.RemoveRange(removeFrom, removeCount);
+                EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public bool TryPlanHack(Terminal terminal)
@@ -360,8 +392,6 @@ public class Player : Unit
             return false;
 
         _plannedHackTerminal = terminal;
-        _plannedHackTicks = ticksNeeded;
-        _plannedHackAPCost = hackAPCost;
 
         HackAction hackAction = new HackAction(this, terminal, ticksNeeded, hackAPCost);
 
@@ -375,7 +405,7 @@ public class Player : Unit
 
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
 
-        FloatingTextInstancer.InstantiateText("Hack planned!", terminal.Cell.GetWorldTopPosition(), Color.green);
+        // FloatingTextInstancer.InstantiateText("Hack planned!", terminal.Cell.GetWorldTopPosition(), Color.green);
         Debug.Log($"[Player] Hackeo planificado: {terminal.Type} en {terminal.Cell.Coordinates} ({hackAPCost} AP, {ticksNeeded} ticks). Confirma con Space para ejecutarlo.");
 
         return true;
@@ -403,7 +433,7 @@ public class Player : Unit
             return;
 
         _plannedActions.Add(action);
-        FloatingTextInstancer.InstantiateText($"Planned!", targetCell.GetWorldTopPosition(), Color.blue);
+        //FloatingTextInstancer.InstantiateText($"Planned!", targetCell.GetWorldTopPosition(), Color.blue);
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
     }
 
@@ -422,7 +452,7 @@ public class Player : Unit
             return;
 
         _plannedActions.Add(action);
-        FloatingTextInstancer.InstantiateText($"Planned!", targetCell.GetWorldTopPosition(), Color.blue);
+        //FloatingTextInstancer.InstantiateText($"Planned!", targetCell.GetWorldTopPosition(), Color.blue);
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP - GetPlannedAPCost(), APWallet.MaxAP);
     }
 
@@ -485,8 +515,6 @@ public class Player : Unit
     {
         _isTurnReady = false;
         _plannedHackTerminal = null;
-        _plannedHackTicks = 0;
-        _plannedHackAPCost = 0;
         EventBus.Raise<APWalletChangeEvent>(APWallet.CurrentAP, APWallet.MaxAP);
     }
 
