@@ -5,7 +5,6 @@ public class FloatingTextInstancer : IService
 {
     private GameObject _floatingTextGO;
     private GameObject _canvasGO;
-    private FloatingText _floatingText;
 
     public bool IsPersistance => false;
 
