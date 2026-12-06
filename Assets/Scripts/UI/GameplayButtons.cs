@@ -1,6 +1,8 @@
 using ImageCampus.ToolBox.Events;
 using ImageCampus.ToolBox.Services;
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,7 +21,6 @@ public class GameplayButtons : MonoBehaviour
 
     [SerializeField] private Button _moveButton;
     [SerializeField] private Button _hackButton;
-    //[SerializeField] private Button _waitButton;
     [SerializeField] private Button _restartButton;
     [SerializeField] private Button _undoButton;
     [SerializeField] private Button _endTurnButton;
@@ -37,13 +38,15 @@ public class GameplayButtons : MonoBehaviour
     private Coroutine _confirmationRoutine;
     private bool _isConfirmationOpen;
 
-    //Abilities
     [SerializeField] private Button _kickButton;
     [SerializeField] private TMP_Text _kickText;
 
     [SerializeField] private Button _punchButton;
     [SerializeField] private TMP_Text _punchText;
 
+    [SerializeField] private GameObject _cooldownVisualPrefab;
+
+    private readonly Dictionary<TMP_Text, GameObject> _cooldownVisualPerText = new();
 
     public void Init()
     {
@@ -56,7 +59,6 @@ public class GameplayButtons : MonoBehaviour
 
         EventBus.Subscribe<EntityTurnStartEvent>(OnEntityTurnStart);
         EventBus.Subscribe<AbilityCooldownChangedEvent>(OnAbilityCooldownChanged);
-        //_entityTurnText.text = "Turn: Player";
     }
 
     private void AssignButtonEvents()
@@ -226,11 +228,6 @@ public class GameplayButtons : MonoBehaviour
     {
         if (callback.Entity == null)
             return;
-
-        //if (callback.Entity is Player)
-        //    _entityTurnText.text = "Turn: Player";
-        //else
-        //    _entityTurnText.text = $"Turn: {callback.Entity.name}";
     }
 
     private void UpdateAbilityText(IAbility ability, TMP_Text text)
@@ -238,9 +235,39 @@ public class GameplayButtons : MonoBehaviour
         text.textWrappingMode = TextWrappingModes.NoWrap;
 
         if (ability.RemainingCooldown > 0)
-            text.text = $"{ability.Name} | {ability.RemainingCooldown}";
+            EnableCooldownVisual(text);
         else
+        {
+            DisableCooldownVisual(text);
             text.text = $"{ability.Name}";
+        }
+    }
+
+    private void EnableCooldownVisual(TMP_Text text)
+    {
+        if (!_cooldownVisualPerText.TryGetValue(text, out GameObject visual))
+        {
+            visual = Instantiate(_cooldownVisualPrefab, text.transform, false);
+
+            RectTransform visualRect = (RectTransform)visual.transform;
+
+            visualRect.anchorMin = new Vector2(0.5f, 0.5f);
+            visualRect.anchorMax = new Vector2(0.5f, 0.5f);
+            visualRect.pivot = new Vector2(0.5f, 0.5f);
+            visualRect.anchoredPosition3D = Vector3.zero;
+            visualRect.localScale = Vector3.one;
+            visualRect.localRotation = Quaternion.identity;
+
+            _cooldownVisualPerText.Add(text, visual);
+        }
+
+        visual.SetActive(true);
+    }
+
+    private void DisableCooldownVisual(TMP_Text text)
+    {
+        if (_cooldownVisualPerText.TryGetValue(text, out GameObject visual))
+            visual.SetActive(false);
     }
 
     private void OnAbilityCooldownChanged(in AbilityCooldownChangedEvent callback)
