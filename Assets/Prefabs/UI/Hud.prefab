@@ -18157,6 +18157,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4225077376092720438}
     - target: {fileID: 6701264921481143611, guid: 08a95eed8bf1c2e48b0b1e7749905440, type: 3}
+      propertyPath: _terminalConfiguration
+      value: 
+      objectReference: {fileID: 11400000, guid: e868794dc2b1444ab06653880e3c6238, type: 2}
+    - target: {fileID: 6701264921481143611, guid: 08a95eed8bf1c2e48b0b1e7749905440, type: 3}
       propertyPath: _confirmationAnimDuration
       value: 0.1
       objectReference: {fileID: 0}

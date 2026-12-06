@@ -45,12 +45,17 @@ public class GameplayButtons : MonoBehaviour
 
     [SerializeField] private GameObject _cooldownVisualPrefab;
 
+    [SerializeField] private TerminalConfiguration _terminalConfiguration;
+
     private readonly Dictionary<TMP_Text, GameObject> _cooldownVisualPerText = new();
+
+    private AbilitySystem AbilitySystem => ServiceProvider.Instance.GetService<AbilitySystem>();
 
     public void Init()
     {
         AssignButtonEvents();
         _actionTypeText.text = "Action selected: ";
+        _actionTypeText.textWrappingMode = TextWrappingModes.NoWrap;
         SetCurrentActionText(ClickActionType.Move);
 
         _endTurnButton.gameObject.SetActive(false);
@@ -195,32 +200,38 @@ public class GameplayButtons : MonoBehaviour
 
     private void SetCurrentActionText(ClickActionType actionType)
     {
-        _actionTypeText.text = "Action selected: ";
+        string actionDescription = string.Empty;
+
         switch (actionType)
         {
             case ClickActionType.Move:
-                _actionTypeText.text += "Move";
+                actionDescription = $"Move ({Player.MOVEMENT_COST} AP/cell)";
                 _moveButton.Select();
                 break;
 
             case ClickActionType.Hack:
-                _actionTypeText.text += "Hack";
+                TerminalBalanceData balance = _terminalConfiguration.GetBalance(TerminalType.FloorObjective);
+
+                actionDescription = $"Hack ({balance.apCost} AP to start hack)";
                 _hackButton.Select();
                 break;
 
             case ClickActionType.Push:
-                _actionTypeText.text += "Push";
+                PushAbility push = AbilitySystem.GetAbility<PushAbility>();
+
+                actionDescription = $"Push ({push.APCost} AP)";
                 _kickButton.Select();
                 break;
 
             case ClickActionType.Stun:
-                _actionTypeText.text += "Stun";
+                StunAbility stun = AbilitySystem.GetAbility<StunAbility>();
+
+                actionDescription = $"Stun ({stun.APCost} AP)";
                 _punchButton.Select();
                 break;
-
-            default:
-                break;
         }
+
+        _actionTypeText.text = $"Action selected: {actionDescription}";
     }
 
     private void OnEntityTurnStart(in EntityTurnStartEvent callback)
