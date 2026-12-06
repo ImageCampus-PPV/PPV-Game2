@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CoroutineRunner : MonoBehaviour, IService
 {
-    public bool IsPersistance => true;
+    public bool IsPersistance => false;
 
     public Coroutine Run(IEnumerator routine)
     {
