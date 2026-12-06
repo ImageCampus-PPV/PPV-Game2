@@ -1,6 +1,5 @@
 using ImageCampus.ToolBox.Events;
 using ImageCampus.ToolBox.Services;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -235,7 +234,10 @@ public class GameplayButtons : MonoBehaviour
         text.textWrappingMode = TextWrappingModes.NoWrap;
 
         if (ability.RemainingCooldown > 0)
+        {
+            text.text = $"  {ability.RemainingCooldown}";
             EnableCooldownVisual(text);
+        }
         else
         {
             DisableCooldownVisual(text);
