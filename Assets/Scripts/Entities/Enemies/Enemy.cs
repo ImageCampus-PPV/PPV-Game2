@@ -32,7 +32,6 @@ public abstract class Enemy : Unit
     public int MaxHp => _maxHp;
     public bool IsDead => _isDead;
 
-
     public override void Init()
     {
         _currentHp = Mathf.Max(1, _maxHp);
@@ -72,8 +71,7 @@ public abstract class Enemy : Unit
     {
         CustomAnimator.Play(AnimationStates.TakeDamage, 1, 1f, true);
 
-        float duration = CustomAnimator.GetAnimationDuration(
-            AnimationStates.TakeDamage);
+        float duration = CustomAnimator.GetAnimationDuration(AnimationStates.TakeDamage);
 
         if (duration > 0f)
             yield return new WaitForSeconds(duration);
@@ -82,8 +80,7 @@ public abstract class Enemy : Unit
 
         if (!_isDead)
         {
-            CustomAnimator.Play(
-                IsStun ? AnimationStates.Stun : AnimationStates.Idle);
+            CustomAnimator.Play(IsStun ? AnimationStates.Stun : AnimationStates.Idle);
         }
 
         _damageCoroutine = null;
@@ -259,7 +256,29 @@ public abstract class Enemy : Unit
             return bestCoverCell;
 
         //Otherwise fallback movement
-        return fallbackCell;
+
+        if (fallbackCell != null)
+            return fallbackCell;
+
+        List<Cell> chasePath = PathFinding.FindPath(_currentCell.Coordinates, playerCell.Coordinates) ?? PathFinding.FindPath(_currentCell.Coordinates, playerCell.Coordinates, allowOccupied: true);
+
+        if (chasePath == null || chasePath.Count == 0)
+            return null;
+
+        int firstStep = chasePath[0] == _currentCell ? 1 : 0;
+        Cell destination = null;
+
+        for (int i = firstStep; i < chasePath.Count && i - firstStep < _movementRange; i++)
+        {
+            Cell step = chasePath[i];
+
+            if (step == playerCell || step.isOccupied)
+                break;
+
+            destination = step;
+        }
+
+        return destination;
     }
 
     private bool HasCoverAgainstPlayer(Cell cell, Cell playerCell)
