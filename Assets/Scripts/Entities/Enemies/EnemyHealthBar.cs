@@ -3,15 +3,14 @@ using UnityEngine.UI;
 
 public class EnemyHealthBar : MonoBehaviour
 {
-    [SerializeField] private Slider _slider;
+    [SerializeField] private Image healthImage;
+    [SerializeField] private Sprite[] healthReprecentation;
 
     public void SetHealth(int currentHp, int maxHp)
     {
-        if (_slider == null)
+        if (healthImage == null)
             return;
 
-        _slider.minValue = 0;
-        _slider.maxValue = Mathf.Max(1, maxHp);
-        _slider.value = Mathf.Clamp(currentHp, 0, maxHp);
+        healthImage.sprite = healthReprecentation[((healthReprecentation.Length - 1) * currentHp) / maxHp];
     }
 }
