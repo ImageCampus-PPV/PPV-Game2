@@ -21,7 +21,7 @@ public class CustomAnimator : MonoBehaviour
         public string animationName;
     }
 
-    [SerializeField] private List<AnimationMapping> _animationMappings = new();
+    [SerializeField] private List<AnimationMapping> _animationMappings = new List<AnimationMapping>();
     private AnimationStates _currentState;
 
     [SerializeField] private ArmatureView _view;
