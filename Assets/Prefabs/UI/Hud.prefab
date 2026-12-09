@@ -17538,6 +17538,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7250795035312627587, guid: 4bf5a6f6f941b704893be7b060765941, type: 3}
+      propertyPath: m_SpriteState.m_DisabledSprite
+      value: 
+      objectReference: {fileID: 1528757599, guid: b7fc6a7a90b37ec418257ee00865daf9, type: 3}
+    - target: {fileID: 7250795035312627587, guid: 4bf5a6f6f941b704893be7b060765941, type: 3}
       propertyPath: m_SpriteState.m_SelectedSprite
       value: 
       objectReference: {fileID: 21300000, guid: b69bbe4ff2652c9439e0a902cba5bcee, type: 3}
@@ -17586,6 +17590,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8400562913421613481}
     m_Modifications:
+    - target: {fileID: 2068463734543180365, guid: 8a00a70940fb1894a98130a4fadb9de7, type: 3}
+      propertyPath: m_SpriteState.m_DisabledSprite
+      value: 
+      objectReference: {fileID: 175934625, guid: 9f28682b9fd18d54a98fff5cf0de5440, type: 3}
     - target: {fileID: 2068463734543180365, guid: 8a00a70940fb1894a98130a4fadb9de7, type: 3}
       propertyPath: m_SpriteState.m_SelectedSprite
       value: 
@@ -18462,6 +18470,10 @@ PrefabInstance:
       value: 167.69258
       objectReference: {fileID: 0}
     - target: {fileID: 6615884425050628548, guid: af396f6ab54b43a4599d8fcc54982dd0, type: 3}
+      propertyPath: m_SpriteState.m_DisabledSprite
+      value: 
+      objectReference: {fileID: -134094810, guid: 29af60351e0ba16498de6e1c3cd7218b, type: 3}
+    - target: {fileID: 6615884425050628548, guid: af396f6ab54b43a4599d8fcc54982dd0, type: 3}
       propertyPath: m_SpriteState.m_SelectedSprite
       value: 
       objectReference: {fileID: 21300000, guid: 1b203c4bf8b5f0c44bcadce1e7ab72cf, type: 3}
@@ -18626,6 +18638,10 @@ PrefabInstance:
       value: Reset-Button
       objectReference: {fileID: 0}
     - target: {fileID: 8099306451995882042, guid: a19c814abf98e0b4cb1db5d16d0036ea, type: 3}
+      propertyPath: m_SpriteState.m_DisabledSprite
+      value: 
+      objectReference: {fileID: 1527123180, guid: b20e54d45a47a644a9b1299408b234bb, type: 3}
+    - target: {fileID: 8099306451995882042, guid: a19c814abf98e0b4cb1db5d16d0036ea, type: 3}
       propertyPath: m_SpriteState.m_SelectedSprite
       value: 
       objectReference: {fileID: 21300000, guid: b9be8c4cabb884a4b992a5647c07ba04, type: 3}
@@ -18767,6 +18783,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3300527417760005946, guid: cc89ebb5c1e076340a3ed5175b902c75, type: 3}
+      propertyPath: m_SpriteState.m_DisabledSprite
+      value: 
+      objectReference: {fileID: -1221769396, guid: 02338ca487fc5a54ba6f45724a05902f, type: 3}
+    - target: {fileID: 3300527417760005946, guid: cc89ebb5c1e076340a3ed5175b902c75, type: 3}
       propertyPath: m_SpriteState.m_SelectedSprite
       value: 
       objectReference: {fileID: 21300000, guid: 8303a0588c0e66b4d92e4613c9c778c2, type: 3}
@@ -18811,6 +18831,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1378726136853585404}
     m_Modifications:
+    - target: {fileID: 4600188009390782342, guid: 39f23740a5d00cc43ba0f28ae35466ee, type: 3}
+      propertyPath: m_SpriteState.m_DisabledSprite
+      value: 
+      objectReference: {fileID: -319656599, guid: 738195c9fec40534bb41ee2984d86d4f, type: 3}
     - target: {fileID: 4600188009390782342, guid: 39f23740a5d00cc43ba0f28ae35466ee, type: 3}
       propertyPath: m_SpriteState.m_SelectedSprite
       value: 
