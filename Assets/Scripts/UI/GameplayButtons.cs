@@ -63,6 +63,8 @@ public class GameplayButtons : MonoBehaviour
 
         EventBus.Subscribe<EntityTurnStartEvent>(OnEntityTurnStart);
         EventBus.Subscribe<AbilityCooldownChangedEvent>(OnAbilityCooldownChanged);
+        EventBus.Subscribe<OnTurnEndEvent>(EnablePlayerActions);
+        EventBus.Subscribe<PlayerActionEndedEvent>(DisablePlayerActions);
     }
 
     private void AssignButtonEvents()
@@ -94,6 +96,34 @@ public class GameplayButtons : MonoBehaviour
         {
             EventBus.Raise<EndTurnButtonEvent>();
         }
+    }
+
+    private void EnablePlayerActions(in OnTurnEndEvent _)
+    {
+        _moveButton.interactable = true;
+        _hackButton.interactable = true;
+        _restartButton.interactable = true;
+        _undoButton.interactable = true;
+        _endTurnButton.interactable = true;
+        _confirmActionsButton.interactable = true;
+        _endTurnConfirmation.interactable = true;
+        _cancelEndTurn.interactable = true;
+        _kickButton.interactable = true;
+        _punchButton.interactable = true;
+    }
+
+    private void DisablePlayerActions(in PlayerActionEndedEvent _)
+    {
+        _moveButton.interactable = false;
+        _hackButton.interactable = false;
+        _restartButton.interactable = false;
+        _undoButton.interactable = false;
+        _endTurnButton.interactable = false;
+        _confirmActionsButton.interactable = false;
+        _endTurnConfirmation.interactable = false;
+        _cancelEndTurn.interactable = false;
+        _kickButton.interactable = false;
+        _punchButton.interactable = false;
     }
 
     private void ShowEndTurnConfirmation()
