@@ -58,12 +58,9 @@ namespace DragonBones
         {
             this._armatureIndex = -1;
             this._animationIndex = -1;
-            // this._sortingModeIndex = -1;
-            // this._sortingLayerIndex = -1;
 
             this._armatureNames = null;
             this._animationNames = null;
-            // this._sortingLayerNames = null;
         }
 
         void OnDisable()

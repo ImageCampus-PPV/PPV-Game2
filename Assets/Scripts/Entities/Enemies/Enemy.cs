@@ -1,5 +1,6 @@
 using Assets.Scripts.Entities;
 using ImageCampus.ToolBox.Services;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -67,9 +68,23 @@ public abstract class Enemy : Unit
         _damageCoroutine = StartCoroutine(PlayDamageAnimation());
     }
 
+    private IEnumerator PlayBeingPushedAnimation()
+    {
+        CustomAnimator.Play(AnimationStates.CounterAbilty, playTimes: 1, forceRestart: true);
+
+        yield break;
+
+        //float duration = CustomAnimator.GetAnimationDuration(AnimationStates.CounterAbilty);
+
+        //if (duration > 0f)
+        //    yield return new WaitForSeconds(duration);
+        //else
+        //    yield return null;
+    }
+
     private IEnumerator PlayDamageAnimation()
     {
-        CustomAnimator.Play(AnimationStates.TakeDamage, 1, 1f, true);
+        CustomAnimator.Play(AnimationStates.TakeDamage, playTimes: 1, forceRestart: true);
 
         float duration = CustomAnimator.GetAnimationDuration(AnimationStates.TakeDamage);
 
@@ -79,9 +94,7 @@ public abstract class Enemy : Unit
             yield return null;
 
         if (!_isDead)
-        {
             CustomAnimator.Play(IsStun ? AnimationStates.Stun : AnimationStates.Idle);
-        }
 
         _damageCoroutine = null;
     }
@@ -306,5 +319,10 @@ public abstract class Enemy : Unit
 
     protected virtual void PlanCombatActions(Cell playerCell)
     {
+    }
+
+    internal void StartBeingPushedAnimation()
+    {
+        StartCoroutine(PlayBeingPushedAnimation());
     }
 }
