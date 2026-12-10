@@ -1,52 +1,198 @@
+using Assets.Scripts.Entities;
 using ImageCampus.ToolBox.Services;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class Enemy : Unit
 {
-    private MapGrid MapGrid => ServiceProvider.Instance.GetService<MapGrid>();
-
-    protected uint _damage = 10;
+    //Normal enemy values
+    protected uint _damage = 25;
     protected int _movementRange = 1;
     protected int _fortitude = 2;
     protected int _pushDistance = 2;
+    protected int _attackTickCost = 1;
 
     public uint Damage => _damage;
     public int MovementRange => _movementRange;
     public int Fortitude => _fortitude;
     public int PushDistance => _pushDistance;
+    public int AttackTickCost => _attackTickCost;
 
-    public void TakeTurn(Cell playerCell)
+    [Header("Health")]
+    protected int _maxHp = 100;
+
+    private int _currentHp;
+    private bool _isDead;
+
+    private EnemyHealthBar _healthBar;
+    private Coroutine _damageCoroutine;
+
+    public int CurrentHp => _currentHp;
+    public int MaxHp => _maxHp;
+    public bool IsDead => _isDead;
+
+    public override void Init()
     {
-        if (IsInGoodCover(playerCell))
+        _currentHp = Mathf.Max(1, _maxHp);
+        _healthBar = GetComponentInChildren<EnemyHealthBar>(true);
+
+        if (_healthBar != null)
+            _healthBar.SetHealth(_currentHp, _maxHp);
+        else
+            Debug.LogWarning($"{name} has no EnemyHealthBar.");
+
+        base.Init();
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (_isDead || damage <= 0)
+            return;
+
+        _currentHp = Mathf.Max(0, _currentHp - damage);
+
+        if (_healthBar != null)
+            _healthBar.SetHealth(_currentHp, _maxHp);
+
+        if (_currentHp <= 0)
         {
-            Debug.Log($"{name} holding position");
+            Die();
             return;
         }
 
+        if (_damageCoroutine != null)
+            StopCoroutine(_damageCoroutine);
+
+        _damageCoroutine = StartCoroutine(PlayDamageAnimation());
+    }
+
+    private IEnumerator PlayBeingPushedAnimation()
+    {
+        CustomAnimator.Play(AnimationStates.CounterAbilty, playTimes: 1, forceRestart: true);
+        
+        float duration = CustomAnimator.GetAnimationDuration(AnimationStates.CounterAbilty);
+
+        if (duration > 0f)
+            yield return new WaitForSeconds(duration);
+        else
+            yield return null;
+    }
+
+    private IEnumerator PlayDamageAnimation()
+    {
+        float duration = 0;
+
+        if (CustomAnimator.CurrentState != AnimationStates.CounterAbilty)
+        {
+            CustomAnimator.Play(AnimationStates.TakeDamage, playTimes: 1, forceRestart: true);
+            duration = CustomAnimator.GetAnimationDuration(AnimationStates.TakeDamage);
+        }
+        else
+            duration = CustomAnimator.GetAnimationDuration(AnimationStates.CounterAbilty);
+
+        if (duration > 0f)
+            yield return new WaitForSeconds(duration);
+        else
+            yield return null;
+
+        if (!_isDead)
+            CustomAnimator.Play(IsStun ? AnimationStates.Stun : AnimationStates.Idle);
+
+        _damageCoroutine = null;
+    }
+
+    private void Die()
+    {
+        if (_isDead)
+            return;
+
+        _isDead = true;
+
+        if (_damageCoroutine != null)
+        {
+            StopCoroutine(_damageCoroutine);
+            _damageCoroutine = null;
+        }
+
+        ClearPlan();
+
+        if (_currentCell != null && _currentCell.stander == this)
+            _currentCell.stander = null;
+
+        TurnManager turnManager = ServiceProvider.Instance.GetService<TurnManager>();
+
+        if (turnManager != null)
+            turnManager.RemoveStun(this);
+
+        EntityRegistry registry = ServiceProvider.Instance.GetService<EntityRegistry>();
+
+        if (registry != null)
+            registry.Remove(this);
+
+        StartCoroutine(DieRoutine());
+    }
+
+    private IEnumerator DieRoutine()
+    {
+        if (_healthBar != null)
+            _healthBar.gameObject.SetActive(false);
+
+        CustomAnimator.Play(AnimationStates.TakeDamage, 1, 1f, true);
+
+        float duration = CustomAnimator.GetAnimationDuration(AnimationStates.TakeDamage);
+
+        if (duration > 0f)
+            yield return new WaitForSeconds(duration);
+        else
+            yield return null;
+
+        Destroy(gameObject);
+    }
+
+    public void PlanTurn(Cell playerCell, int emptyActions)
+    {
+        _plannedActions.Clear();
+        _usedTicksThisTurn = 0;
+
+        for (int i = 0; i < emptyActions; i++)
+            _plannedActions.Add(new WaitAction());
+
+        Cell newCurrentCell = _currentCell;
+        if (!IsInAttackRange(_currentCell, playerCell, _attackRange))
+            newCurrentCell = PlanMovementActions(playerCell);
+
+        if (IsInAttackRange(newCurrentCell, playerCell, _attackRange))
+            PlanCombatActions(playerCell);
+
+    }
+
+    private Cell PlanMovementActions(Cell playerCell)
+    {
+        Cell newCurrentCell = CurrentCell;
         Cell targetCell = FindBestCell(playerCell);
 
         if (targetCell == null)
         {
             Debug.Log($"{name} found no valid move");
-            return;
+            return newCurrentCell;
         }
 
         List<Cell> path = PathFinding.FindPath(_currentCell.Coordinates, targetCell.Coordinates);
 
         if (path == null || path.Count <= 1)
-            return;
+            return newCurrentCell;
 
-        //Move one tile per turn
-        _currentPath = new List<Cell>()
+        int actionLimit = path.Count < _maxTicksPerTurn ? path.Count : _maxTicksPerTurn;
+
+        for (int i = 1; i < actionLimit; i++)
         {
-            path[0],
-            path[1]
-        };
+            _plannedActions.Add(new MoveAction(path[i - 1], path[i], 0));
+            newCurrentCell = path[i];
+        }
 
-        _pathIndex = 1;
-
-        StartCoroutine(FollowPath());
+        return newCurrentCell;
     }
 
     private bool IsInRange(Cell playerCell)
@@ -54,13 +200,6 @@ public abstract class Enemy : Unit
         return GetGridDistance(_currentCell, playerCell) <= _movementRange;
     }
 
-    private bool IsInGoodCover(Cell playerCell)
-    {
-        if (_currentCell == null)
-            return false;
-
-        return HasCoverAgainstPlayer(_currentCell, playerCell) && IsInRange(playerCell);
-    }
 
     private Cell FindBestCell(Cell playerCell)
     {
@@ -134,7 +273,29 @@ public abstract class Enemy : Unit
             return bestCoverCell;
 
         //Otherwise fallback movement
-        return fallbackCell;
+
+        if (fallbackCell != null)
+            return fallbackCell;
+
+        List<Cell> chasePath = PathFinding.FindPath(_currentCell.Coordinates, playerCell.Coordinates) ?? PathFinding.FindPath(_currentCell.Coordinates, playerCell.Coordinates, allowOccupied: true);
+
+        if (chasePath == null || chasePath.Count == 0)
+            return null;
+
+        int firstStep = chasePath[0] == _currentCell ? 1 : 0;
+        Cell destination = null;
+
+        for (int i = firstStep; i < chasePath.Count && i - firstStep < _movementRange; i++)
+        {
+            Cell step = chasePath[i];
+
+            if (step == playerCell || step.isOccupied)
+                break;
+
+            destination = step;
+        }
+
+        return destination;
     }
 
     private bool HasCoverAgainstPlayer(Cell cell, Cell playerCell)
@@ -158,5 +319,14 @@ public abstract class Enemy : Unit
     private int GetGridDistance(Cell a, Cell b)
     {
         return Mathf.Abs(a.Coordinates.x - b.Coordinates.x) + Mathf.Abs(a.Coordinates.y - b.Coordinates.y);
+    }
+
+    protected virtual void PlanCombatActions(Cell playerCell)
+    {
+    }
+
+    internal void StartBeingPushedAnimation()
+    {
+        StartCoroutine(PlayBeingPushedAnimation());
     }
 }

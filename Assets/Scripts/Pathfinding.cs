@@ -22,7 +22,7 @@ public sealed class PathFinding : IService
         _closedList = new List<Cell>();
     }
 
-    public List<Cell> FindPath(Vector2Int startPos, Vector2Int endPos)
+    public List<Cell> FindPath(Vector2Int startPos, Vector2Int endPos, bool allowOccupied = false)
     {
         Cell startCell = MapGrid.GetCell(startPos);
         Cell endCell = MapGrid.GetCell(endPos);
@@ -63,7 +63,7 @@ public sealed class PathFinding : IService
                 if (!neighbourCell.IsWalkable)
                     continue;
 
-                if (neighbourCell.isOccupied && neighbourCell != endCell)
+                if (!allowOccupied && neighbourCell.isOccupied && neighbourCell != endCell)
                     continue;
 
                 int heightDiff = neighbourCell.Height - currentCell.Height;
