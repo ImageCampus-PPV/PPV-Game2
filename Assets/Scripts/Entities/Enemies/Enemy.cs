@@ -71,22 +71,26 @@ public abstract class Enemy : Unit
     private IEnumerator PlayBeingPushedAnimation()
     {
         CustomAnimator.Play(AnimationStates.CounterAbilty, playTimes: 1, forceRestart: true);
+        
+        float duration = CustomAnimator.GetAnimationDuration(AnimationStates.CounterAbilty);
 
-        yield break;
-
-        //float duration = CustomAnimator.GetAnimationDuration(AnimationStates.CounterAbilty);
-
-        //if (duration > 0f)
-        //    yield return new WaitForSeconds(duration);
-        //else
-        //    yield return null;
+        if (duration > 0f)
+            yield return new WaitForSeconds(duration);
+        else
+            yield return null;
     }
 
     private IEnumerator PlayDamageAnimation()
     {
-        CustomAnimator.Play(AnimationStates.TakeDamage, playTimes: 1, forceRestart: true);
+        float duration = 0;
 
-        float duration = CustomAnimator.GetAnimationDuration(AnimationStates.TakeDamage);
+        if (CustomAnimator.CurrentState != AnimationStates.CounterAbilty)
+        {
+            CustomAnimator.Play(AnimationStates.TakeDamage, playTimes: 1, forceRestart: true);
+            duration = CustomAnimator.GetAnimationDuration(AnimationStates.TakeDamage);
+        }
+        else
+            duration = CustomAnimator.GetAnimationDuration(AnimationStates.CounterAbilty);
 
         if (duration > 0f)
             yield return new WaitForSeconds(duration);

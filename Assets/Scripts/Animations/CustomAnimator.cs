@@ -30,6 +30,8 @@ public class CustomAnimator : MonoBehaviour
     [SerializeField] private bool _facesLeftByDefault;
     public bool FacesLeftByDefault => _facesLeftByDefault;
 
+    public AnimationStates CurrentState => _currentState;
+
     public void Play(AnimationStates state, int playTimes = 0, float timeScale = 1f, bool forceRestart = false)
     {
         string animationName = GetAnimationName(state);
