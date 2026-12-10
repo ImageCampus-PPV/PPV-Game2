@@ -17241,6 +17241,10 @@ PrefabInstance:
       propertyPath: m_TargetGraphic
       value: 
       objectReference: {fileID: 1514356199006078719}
+    - target: {fileID: 215222581826543453, guid: e18e5c795bb494d43b24db7b00c17342, type: 3}
+      propertyPath: m_SpriteState.m_DisabledSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 84d141697de79214993eeea320a166ed, type: 3}
     - target: {fileID: 658784521415333547, guid: e18e5c795bb494d43b24db7b00c17342, type: 3}
       propertyPath: m_Sprite
       value: 
