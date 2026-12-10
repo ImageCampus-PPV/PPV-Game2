@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: J2_NME_02_HEAVY_BACK_Data
   m_EditorClassIdentifier: Assembly-CSharp::DragonBones.UnityDragonBonesData
   dataName: J2_NME_02_HEAVY_BACK
-  dragonBonesJSON: {fileID: 4900000, guid: 148c4c49c39f507409d54c015ffe91a3, type: 3}
+  dragonBonesJSON: {fileID: 4900000, guid: d5e8522325c4e7d468f4813a9780afcb, type: 3}
   textureAtlas:
-  - textureAtlasJSON: {fileID: 4900000, guid: f8b1bd7b716260041873dbfc2122bd11, type: 3}
+  - textureAtlasJSON: {fileID: 4900000, guid: 76dc658b492c7a24990087846aef7040, type: 3}
     texture: {fileID: 2800000, guid: de7ccbd1999f755478160743b5d44228, type: 3}
     material: {fileID: 2100000, guid: 26ecd9af5fc62f94a8c5f134e7019a9d, type: 2}
     uiMaterial: {fileID: 0}

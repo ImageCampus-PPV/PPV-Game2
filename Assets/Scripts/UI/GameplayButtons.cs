@@ -45,12 +45,17 @@ public class GameplayButtons : MonoBehaviour
 
     [SerializeField] private GameObject _cooldownVisualPrefab;
 
+    [SerializeField] private TerminalConfiguration _terminalConfiguration;
+
     private readonly Dictionary<TMP_Text, GameObject> _cooldownVisualPerText = new();
+
+    private AbilitySystem AbilitySystem => ServiceProvider.Instance.GetService<AbilitySystem>();
 
     public void Init()
     {
         AssignButtonEvents();
         _actionTypeText.text = "Action selected: ";
+        _actionTypeText.textWrappingMode = TextWrappingModes.NoWrap;
         SetCurrentActionText(ClickActionType.Move);
 
         _endTurnButton.gameObject.SetActive(false);
@@ -58,6 +63,8 @@ public class GameplayButtons : MonoBehaviour
 
         EventBus.Subscribe<EntityTurnStartEvent>(OnEntityTurnStart);
         EventBus.Subscribe<AbilityCooldownChangedEvent>(OnAbilityCooldownChanged);
+        EventBus.Subscribe<OnTurnEndEvent>(EnablePlayerActions);
+        EventBus.Subscribe<PlayerActionEndedEvent>(DisablePlayerActions);
     }
 
     private void AssignButtonEvents()
@@ -89,6 +96,34 @@ public class GameplayButtons : MonoBehaviour
         {
             EventBus.Raise<EndTurnButtonEvent>();
         }
+    }
+
+    private void EnablePlayerActions(in OnTurnEndEvent _)
+    {
+        _moveButton.interactable = true;
+        _hackButton.interactable = true;
+        _restartButton.interactable = true;
+        _undoButton.interactable = true;
+        _endTurnButton.interactable = true;
+        _confirmActionsButton.interactable = true;
+        _endTurnConfirmation.interactable = true;
+        _cancelEndTurn.interactable = true;
+        _kickButton.interactable = true;
+        _punchButton.interactable = true;
+    }
+
+    private void DisablePlayerActions(in PlayerActionEndedEvent _)
+    {
+        _moveButton.interactable = false;
+        _hackButton.interactable = false;
+        _restartButton.interactable = false;
+        _undoButton.interactable = false;
+        _endTurnButton.interactable = false;
+        _confirmActionsButton.interactable = false;
+        _endTurnConfirmation.interactable = false;
+        _cancelEndTurn.interactable = false;
+        _kickButton.interactable = false;
+        _punchButton.interactable = false;
     }
 
     private void ShowEndTurnConfirmation()
@@ -195,32 +230,38 @@ public class GameplayButtons : MonoBehaviour
 
     private void SetCurrentActionText(ClickActionType actionType)
     {
-        _actionTypeText.text = "Action selected: ";
+        string actionDescription = string.Empty;
+
         switch (actionType)
         {
             case ClickActionType.Move:
-                _actionTypeText.text += "Move";
+                actionDescription = $"Move ({Player.MOVEMENT_COST} AP/cell)";
                 _moveButton.Select();
                 break;
 
             case ClickActionType.Hack:
-                _actionTypeText.text += "Hack";
+                TerminalBalanceData balance = _terminalConfiguration.GetBalance(TerminalType.FloorObjective);
+
+                actionDescription = $"Hack ({balance.apCost} AP to start hack)";
                 _hackButton.Select();
                 break;
 
             case ClickActionType.Push:
-                _actionTypeText.text += "Push";
+                PushAbility push = AbilitySystem.GetAbility<PushAbility>();
+
+                actionDescription = $"Push ({push.APCost} AP)";
                 _kickButton.Select();
                 break;
 
             case ClickActionType.Stun:
-                _actionTypeText.text += "Stun";
+                StunAbility stun = AbilitySystem.GetAbility<StunAbility>();
+
+                actionDescription = $"Stun ({stun.APCost} AP)";
                 _punchButton.Select();
                 break;
-
-            default:
-                break;
         }
+
+        _actionTypeText.text = $"Action selected: {actionDescription}";
     }
 
     private void OnEntityTurnStart(in EntityTurnStartEvent callback)

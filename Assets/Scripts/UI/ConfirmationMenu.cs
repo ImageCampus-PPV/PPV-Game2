@@ -11,8 +11,6 @@ public class ConfirmationMenu : MonoBehaviour, IService
     [SerializeField] private TextMeshProUGUI _confirmationText;
     [SerializeField] private Button _yesButton;
     [SerializeField] private Button _noButton;
-    private EventBus _subscribedEventBus;
-    private bool _initialized;
 
     private Action _onConfirm;
     private EventBus EventBus => ServiceProvider.Instance.ContainsService<EventBus>() ? ServiceProvider.Instance.GetService<EventBus>() : null;

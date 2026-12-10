@@ -70,10 +70,11 @@ public class PushSystem : IService
             Vector3 start = enemy.transform.position;
             Vector3 end = enemy.GetStandPositionForCell(target);
 
+            enemy.StartBeingPushedAnimation();
             float t = 0f;
             while (t < 1f)
             {
-                if (enemy == null) 
+                if (enemy == null)
                     yield break;
 
                 t += Time.deltaTime / PushDuration;

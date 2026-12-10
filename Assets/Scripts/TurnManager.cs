@@ -117,6 +117,7 @@ public class TurnManager : IService
 
     public IEnumerator ExecuteEnemiesTurn()
     {
+        EventBus.Raise<PlayerActionEndedEvent>();
         _executing = true;
         CheckStunColdown();
 

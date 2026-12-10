@@ -1,5 +1,6 @@
 using Assets.Scripts.Entities;
 using ImageCampus.ToolBox.Services;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -31,7 +32,6 @@ public abstract class Enemy : Unit
     public int CurrentHp => _currentHp;
     public int MaxHp => _maxHp;
     public bool IsDead => _isDead;
-
 
     public override void Init()
     {
@@ -68,12 +68,25 @@ public abstract class Enemy : Unit
         _damageCoroutine = StartCoroutine(PlayDamageAnimation());
     }
 
+    private IEnumerator PlayBeingPushedAnimation()
+    {
+        CustomAnimator.Play(AnimationStates.CounterAbilty, playTimes: 1, forceRestart: true);
+
+        yield break;
+
+        //float duration = CustomAnimator.GetAnimationDuration(AnimationStates.CounterAbilty);
+
+        //if (duration > 0f)
+        //    yield return new WaitForSeconds(duration);
+        //else
+        //    yield return null;
+    }
+
     private IEnumerator PlayDamageAnimation()
     {
-        CustomAnimator.Play(AnimationStates.TakeDamage, 1, 1f, true);
+        CustomAnimator.Play(AnimationStates.TakeDamage, playTimes: 1, forceRestart: true);
 
-        float duration = CustomAnimator.GetAnimationDuration(
-            AnimationStates.TakeDamage);
+        float duration = CustomAnimator.GetAnimationDuration(AnimationStates.TakeDamage);
 
         if (duration > 0f)
             yield return new WaitForSeconds(duration);
@@ -81,10 +94,7 @@ public abstract class Enemy : Unit
             yield return null;
 
         if (!_isDead)
-        {
-            CustomAnimator.Play(
-                IsStun ? AnimationStates.Stun : AnimationStates.Idle);
-        }
+            CustomAnimator.Play(IsStun ? AnimationStates.Stun : AnimationStates.Idle);
 
         _damageCoroutine = null;
     }
@@ -259,7 +269,29 @@ public abstract class Enemy : Unit
             return bestCoverCell;
 
         //Otherwise fallback movement
-        return fallbackCell;
+
+        if (fallbackCell != null)
+            return fallbackCell;
+
+        List<Cell> chasePath = PathFinding.FindPath(_currentCell.Coordinates, playerCell.Coordinates) ?? PathFinding.FindPath(_currentCell.Coordinates, playerCell.Coordinates, allowOccupied: true);
+
+        if (chasePath == null || chasePath.Count == 0)
+            return null;
+
+        int firstStep = chasePath[0] == _currentCell ? 1 : 0;
+        Cell destination = null;
+
+        for (int i = firstStep; i < chasePath.Count && i - firstStep < _movementRange; i++)
+        {
+            Cell step = chasePath[i];
+
+            if (step == playerCell || step.isOccupied)
+                break;
+
+            destination = step;
+        }
+
+        return destination;
     }
 
     private bool HasCoverAgainstPlayer(Cell cell, Cell playerCell)
@@ -287,5 +319,10 @@ public abstract class Enemy : Unit
 
     protected virtual void PlanCombatActions(Cell playerCell)
     {
+    }
+
+    internal void StartBeingPushedAnimation()
+    {
+        StartCoroutine(PlayBeingPushedAnimation());
     }
 }

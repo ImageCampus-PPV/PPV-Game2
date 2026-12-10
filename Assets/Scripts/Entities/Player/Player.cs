@@ -29,7 +29,7 @@ public class Player : Unit
     public uint MaxHP => _maxHp;
     public uint CurrentHP => _currentHp;
 
-    protected const int MOVEMENT_COST = 1;
+    public const int MOVEMENT_COST = 1;
 
     private Vector3 headPos => transform.position + Vector3.up;
 
